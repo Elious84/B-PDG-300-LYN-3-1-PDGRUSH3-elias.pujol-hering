@@ -28,14 +28,13 @@ class Date: public Module
         ~Date(){};
 
         std::string getDate();
-        void setDateUpt();
         std::string getTime();
-        void setTimeUpt();
 
         void setDate(std::string date);
         void setTime(std::string time);
 
         bool getStats() override;
+        void Update();
     protected:
         std::string _date;
         std::string _time;

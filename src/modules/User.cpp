@@ -32,22 +32,9 @@ std::string User::getUser()
     return _username;
 }
 
-void User::setUserUpt()
-{
-    _username.assign(getenv("USER"));
-}
-
 std::string User::getHost()
 {
     return _hostname;
-}
-
-void User::setHostUpt()
-{
-    char hostname[256];
-    gethostname(hostname, sizeof(hostname));
-
-    _hostname.assign(hostname);
 }
 
 void User::setUser(std::string user)
@@ -58,6 +45,14 @@ void User::setUser(std::string user)
 void User::setHost(std::string host)
 {
     _hostname = host;
+}
+
+void User::Update()
+{
+    char hostname[256];
+    gethostname(hostname, sizeof(hostname));
+
+    _hostname.assign(hostname);
 }
 
 bool User::getStats()

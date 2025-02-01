@@ -1,22 +1,52 @@
-#include <fstream>
-#include <iostream>
-#include <string>
+/* ------------------------------------------------------------------------------------ *
+ *                                                                                      *
+ * EPITECH PROJECT - Sun, Feb, 2025                                                     *
+ * Title           - Untitled (Workspace)                                               *
+ * Description     -                                                                    *
+ *     Battery                                                                          *
+ *                                                                                      *
+ * ------------------------------------------------------------------------------------ *
+ *                                                                                      *
+ *         ░        ░       ░░        ░        ░        ░░      ░░  ░░░░  ░             *
+ *         ▒  ▒▒▒▒▒▒▒  ▒▒▒▒  ▒▒▒▒  ▒▒▒▒▒▒▒  ▒▒▒▒  ▒▒▒▒▒▒▒  ▒▒▒▒  ▒  ▒▒▒▒  ▒             *
+ *         ▓      ▓▓▓       ▓▓▓▓▓  ▓▓▓▓▓▓▓  ▓▓▓▓      ▓▓▓  ▓▓▓▓▓▓▓        ▓             *
+ *         █  ███████  ██████████  ███████  ████  ███████  ████  █  ████  █             *
+ *         █        █  ███████        ████  ████        ██      ██  ████  █             *
+ *                                                                                      *
+ * ------------------------------------------------------------------------------------ */
 
-int getBatteryLevel() {
-    std::ifstream batteryFile("/sys/class/power_supply/BAT0/capacity");
-    int batteryLevel = -1;
-    if (batteryFile) {
-        batteryFile >> batteryLevel;
-    }
-    return batteryLevel;
+#include "Battery.hpp"
+
+Battery::Battery()
+{
+    std::ifstream batteryinfo("/sys/class/power_supply/BAT0/capacity");
+    std::string line;
+
+    std::getline(batteryinfo, line);
+    _battery = line;
 }
 
-int main() {
-    int battery = getBatteryLevel();
-    if (battery >= 0) {
-        std::cout << "Battery Level: " << battery << "%" << std::endl;
-    } else {
-        std::cout << "Battery information not available." << std::endl;
-    }
-    return 0;
+std::string Battery::getBattery()
+{
+    return _battery;
+}
+
+void Battery::setBattery(std::string battery)
+{
+    _battery = battery;
+}
+
+bool Battery::getStats()
+{
+    std::cout << "BATTERY: " << getBattery() << std::endl;
+    return true;
+}
+
+void Battery::Update()
+{
+    std::ifstream batteryinfo("/sys/class/power_supply/BAT0/capacity");
+    std::string line;
+
+    std::getline(batteryinfo, line);
+    _battery = line;
 }

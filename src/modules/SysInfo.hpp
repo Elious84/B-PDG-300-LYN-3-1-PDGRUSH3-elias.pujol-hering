@@ -29,9 +29,8 @@ class SysInfo: public Module{
         ~SysInfo(){};
 
         std::string getSys();
-        void setSysUpt();
         std::string getKer();
-        void setKerUpt();
+        void Update();
 
         void setSys(std::string sys);
         void setKer(std::string ker);

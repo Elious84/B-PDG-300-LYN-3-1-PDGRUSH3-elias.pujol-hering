@@ -17,17 +17,12 @@ class Cpu: public Module {
         ~Cpu();
 
         std::string getModele();
-        void setModeleUpt();
         void setModele(std::string modele);
 
-        std::string getFreq();
-        void setFreqUpt();
-        void setFreq(std::string freq);
-
         bool getStats() override;
+        void Update();
     protected:
         std::string _modele;
-        std::string _freq;
 };
 
 #endif /* !CPU_HPP_ */

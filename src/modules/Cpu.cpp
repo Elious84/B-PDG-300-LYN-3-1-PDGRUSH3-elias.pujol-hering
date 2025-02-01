@@ -14,7 +14,6 @@ Cpu::Cpu()
     while (std::getline(cpuinfo, line)) {
         if (line.find("model name") != std::string::npos){
             _modele = line.substr(line.find(":") + 2);
-            _freq = line.substr(line.find("@") + 2);
             break;
         }
     }
@@ -29,43 +28,21 @@ std::string Cpu::getModele()
     return _modele;
 }
 
-void Cpu::setModeleUpt()
-{
-    std::ifstream cpuinfo("/proc/cpuinfo");
-    std::string line;
-    while (std::getline(cpuinfo, line)) {
-        if (line.find("model name") != std::string::npos){
-            _modele = line.substr(line.find(":") + 2);
-            break;
-        }
-    }
-}
-
 void Cpu::setModele(std::string modele)
 {
     _modele = modele;
 }
 
-std::string Cpu::getFreq()
-{
-    return _freq;
-}
-
-void Cpu::setFreqUpt()
+void Cpu::Update()
 {
     std::ifstream cpuinfo("/proc/cpuinfo");
     std::string line;
-    while (std::getline(cpuinfo, line)) {
+    while (std::getline(cpuinfo, line)){
         if (line.find("model name") != std::string::npos){
-            _freq = line.substr(line.find("@") + 2);
+            _modele = line.substr(line.find(":") + 2);
             break;
         }
     }
-}
-
-void Cpu::setFreq(std::string freq)
-{
-    _freq = freq;
 }
 
 bool Cpu::getStats()

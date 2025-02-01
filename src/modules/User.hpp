@@ -27,12 +27,12 @@ class User: public Module{
         ~User(){};
 
         std::string getUser();
-        void setUserUpt();
         std::string getHost();
-        void setHostUpt();
 
         void setUser(std::string user);
         void setHost(std::string host);
+
+        void Update();
 
         bool getStats() override;
 

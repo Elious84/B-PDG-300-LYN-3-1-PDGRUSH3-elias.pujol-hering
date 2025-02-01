@@ -25,15 +25,9 @@ Date::Date()
     std::time_t now = std::time(nullptr);
     std::tm *localTime = std::localtime(&now);
     input_stream >> std::get_time(localTime, "%d/%m/%Y");
-    if (input_stream.fail()){
-        std::cerr << "Failed to parse the time" << std::endl;
-    }
     output_stream << std::put_time(localTime, "%d/%m/%Y");
     _date = output_stream.str();
     input_stream >> std::get_time(localTime, "%H:%M:%S");
-    if (input_stream.fail()){
-        std::cerr << "Failed to parse the time" << std::endl;
-    }
     output_stream2 << std::put_time(localTime, "%H:%M:%S");
     _time = output_stream2.str();
 }
@@ -43,37 +37,24 @@ std::string Date::getDate()
     return _date;
 }
 
-void Date::setDateUpt()
-{
-    std::istringstream input_stream("");
-    std::ostringstream output_stream;
-    std::time_t now = std::time(nullptr);
-    std::tm *localTime = std::localtime(&now);
-    input_stream >> std::get_time(localTime, "%d/%m/%Y");
-    if (input_stream.fail()) {
-        std::cerr << "Failed to parse the time" << std::endl;
-    }
-    output_stream << std::put_time(localTime, "%d/%m/%Y");
-    _date = output_stream.str();
-}
-
 std::string Date::getTime()
 {
     return _time;
 }
 
-void Date::setTimeUpt()
+void Date::Update()
 {
     std::istringstream input_stream("");
     std::ostringstream output_stream;
+    std::ostringstream output_stream2;
     std::time_t now = std::time(nullptr);
     std::tm *localTime = std::localtime(&now);
+    input_stream >> std::get_time(localTime, "%d/%m/%Y");
+    output_stream << std::put_time(localTime, "%d/%m/%Y");
+    _date = output_stream.str();
     input_stream >> std::get_time(localTime, "%H:%M:%S");
-    if (input_stream.fail()) {
-        std::cerr << "Failed to parse the time" << std::endl;
-    }
-    output_stream << std::put_time(localTime, "%H:%M:%S");
-    _time = output_stream.str();
+    output_stream2 << std::put_time(localTime, "%H:%M:%S");
+    _time = output_stream2.str();
 }
 
 void Date::setDate(std::string date)

@@ -26,22 +26,24 @@ Memory::~Memory()
 {
 }
 
-std::string Memory::getTotSize()
-{
-    return _tot_size;
-}
-
-void Memory::setTotSizeUpt()
+void Memory::Update()
 {
     std::ifstream meminfo("/proc/meminfo");
     std::string key;
     std::string value;
-    while (meminfo >> key >> value){
+    while (meminfo >> key >> value) {
         if (key == "MemTotal:"){
-            _tot_size.assign(value.append("kB"));
-            break;
+            _tot_size.assign(value.append(" kB"));
+        }
+        if (key == "MemAvailable:"){
+            _mem_free.assign(value.append(" kB"));
         }
     }
+}
+
+std::string Memory::getTotSize()
+{
+    return _tot_size;
 }
 
 void Memory::setTotSize(std::string tot_size)
@@ -52,18 +54,6 @@ void Memory::setTotSize(std::string tot_size)
 std::string Memory::getMemFree()
 {
     return _mem_free;
-}
-
-void Memory::setMemFreeUpt()
-{
-    std::ifstream meminfo("/proc/meminfo");
-    std::string key;
-    std::string value;
-    while (meminfo >> key >> value) {
-        if (key == "MemAvailable:"){
-            _mem_free.assign(value.append("kB"));
-        }
-    }
 }
 
 void Memory::setMemFree(std::string mem_free)

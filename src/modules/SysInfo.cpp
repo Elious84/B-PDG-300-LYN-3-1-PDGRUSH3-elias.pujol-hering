@@ -19,10 +19,31 @@
 
 SysInfo::SysInfo()
 {
+    std::ifstream sysinfo("/etc/os-release");
+    std::string line;
     struct utsname info;
     uname(&info);
+    while (std::getline(sysinfo, line)) {
+        if (line.find("PRETTY_NAME=") == 0){
+            _sys_name = line.substr(12);
+            break;
+        }
+    }
+    _kernel_ver = info.release;
+}
 
-    _sys_name = info.sysname;
+void SysInfo::Update()
+{
+    std::ifstream sysinfo("/etc/os-release");
+    std::string line;
+    struct utsname info;
+    uname(&info);
+    while (std::getline(sysinfo, line)) {
+        if (line.find("PRETTY_NAME=") == 0){
+            _sys_name = line.substr(12);
+            break;
+        }
+    }
     _kernel_ver = info.release;
 }
 
@@ -31,25 +52,9 @@ std::string SysInfo::getSys()
     return _sys_name;
 }
 
-void SysInfo::setSysUpt()
-{
-    struct utsname info;
-    uname(&info);
-
-    _sys_name = info.sysname;
-}
-
 std::string SysInfo::getKer()
 {
     return _kernel_ver;
-}
-
-void SysInfo::setKerUpt()
-{
-    struct utsname info;
-    uname(&info);
-
-    _kernel_ver = info.release;
 }
 
 void SysInfo::setSys(std::string sys)
