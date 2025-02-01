@@ -4,55 +4,49 @@
 ** File description:
 ** Main
 */
-#include "../Include.hpp"
-#include "./modules/Cpu.hpp"
-#include "./modules/Memory.hpp"
-#include "./modules/Date.hpp"
-#include "./modules/SysInfo.hpp"
-#include "./modules/User.hpp"
-#include "./modules/Net.hpp"
-#include "./Ncurses/Ncurses.hpp"
-#include "./sfml/Sfml.hpp"
+
+#include "IModule.hpp"
 
 int main()
 {
-    std::string str;
-    Cpu cpu;
-    Memory mem;
-    Date date;
-    SysInfo sys;
-    User usr;
-    Ncurses ncurse;
-    Net net;
+    IModule *imodule;
 
-    std::cout << "Choose a display option :" << std::endl << "1 - nCurses" << std::endl << "2 - SFML" << std::endl << "-> \0";
-    std::getline(std::cin, str);
-    if (str == "1") {
-        // open ncurses
-        std::cout << "OPENING NCURSES :" << std::endl;
-        ncurse.setNcurses();
+    imodule->Update();
+    std::string str;
+
+    while (true){
+        std::cout << "Choose a display option :" << std::endl << "1 - nCurses" << std::endl << "2 - SFML" << std::endl << "-> \0";
+        std::getline(std::cin, str);
+        if (str == "1") {
+            // open ncurses
+            std::cout << "OPENING NCURSES :" << std::endl;
+            //ncurse.setNcurses();
+        }
+        if (str == "2") {
+            // open sfml
+            std::cout << "OPENING SFML :" << std::endl;
+            //Sfml sfml;
+        }
+        if (str == "exit") {
+            break;
+        }
     }
-    if (str == "2") {
-        // open sfml
-        std::cout << "OPENING SFML :" << std::endl;
-        Sfml sfml;
-    }
-    if (str == "cpu") {
-        cpu.getStats();
-    }
-    if (str == "date") {
-        date.getStats();
-    }
-    if (str == "mem") {
-        mem.getStats();
-    }
-    if (str == "sys") {
-        sys.getStats();
-    }
-    if (str == "usr") {
-        usr.getStats();
-    }
-    if (str == "net") {
-        net.getStats();
-    }
+    //if (str == "cpu") {
+    //    cpu.getStats();
+    //}
+    //if (str == "date") {
+    //    date.getStats();
+    //}
+    //if (str == "mem") {
+    //    mem.getStats();
+    //}
+    //if (str == "sys") {
+    //    sys.getStats();
+    //}
+    //if (str == "usr") {
+    //    usr.getStats();
+    //}
+    //if (str == "net") {
+    //    net.getStats();
+    //}
 }
