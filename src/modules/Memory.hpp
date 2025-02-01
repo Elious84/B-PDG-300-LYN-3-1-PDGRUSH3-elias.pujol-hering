@@ -9,7 +9,7 @@
 #define MEMORY_HPP_
 
 #include "../../Include.hpp"
-#include "../Module.hpp"
+#include "../IModule.hpp"
 
 class Memory: public IModule {
     public:

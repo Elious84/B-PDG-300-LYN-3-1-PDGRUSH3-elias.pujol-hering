@@ -9,7 +9,7 @@
 #define CPU_HPP_
 
 #include "../../Include.hpp"
-#include "../Module.hpp"
+#include "../IModule.hpp"
 
 class Cpu: public IModule {
     public:

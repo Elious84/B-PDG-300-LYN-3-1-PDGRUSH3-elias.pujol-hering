@@ -19,7 +19,7 @@
     #define INCLUDED_USER_HPP
 
 #include "../../Include.hpp"
-#include "../Module.hpp"
+#include "../IModule.hpp"
 
 class User: public IModule{
     public:

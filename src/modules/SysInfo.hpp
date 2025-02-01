@@ -21,7 +21,7 @@
     #define INCLUDED_SYSINFO_HPP
 
 #include "../../Include.hpp"
-#include "../Module.hpp"
+#include "../IModule.hpp"
 
 class SysInfo: public IModule{
     public:

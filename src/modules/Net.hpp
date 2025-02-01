@@ -19,7 +19,7 @@
     #define INCLUDED_NET_HPP
 
 #include "../../Include.hpp"
-#include "../Module.hpp"
+#include "../IModule.hpp"
 
 class Net: public IModule
 {

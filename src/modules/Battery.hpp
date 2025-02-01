@@ -20,7 +20,7 @@
     #define INCLUDED_BATTERY_HPP
 
 #include "../../Include.hpp"
-#include "../Module.hpp"
+#include "../IModule.hpp"
 
 class Battery: public IModule
 {
