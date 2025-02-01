@@ -14,7 +14,8 @@ SRC = ./src/Main.cpp\
 	./src/modules/Date.cpp\
 	./src/modules/Battery.cpp\
 	./src/modules/Net.cpp\
-	./src/Ncurses/Ncurses.cpp
+	./src/Ncurses/Ncurses.cpp\
+	./src/sfml/Sfml.cpp\
 
 OBJ = $(SRC:.cpp=.o)
 
@@ -24,7 +25,7 @@ FLAGS = -std=c++20 -Wall -Wextra -Werror
 
 all: $(NAME)
 $(NAME):
-	g++ $(FLAGS) -o $(NAME) $(SRC) -lncurses
+	g++ $(FLAGS) -o $(NAME) $(SRC) -lncurses -lsfml-graphics -lsfml-window -lsfml-system
 
 clean: $(shell rm -f $(OBJ))
 
