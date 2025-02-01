@@ -11,7 +11,7 @@
 #include "../../Include.hpp"
 #include "../Module.hpp"
 
-class Cpu: public Module {
+class Cpu: public IModule {
     public:
         class Heart{
             public:
@@ -29,7 +29,7 @@ class Cpu: public Module {
 
         std::vector<Heart *> *getHeart();
         bool getStats() override;
-        void Update();
+        void Update() override;
 
     protected:
         std::vector<Heart *> list;

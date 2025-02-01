@@ -10,15 +10,12 @@
 
 #include "../Include.hpp"
 
-class Module {
+class IModule {
     public:
-        Module();
-        Module(std::string);
-        ~Module();
+        ~IModule() = default;
 
-        virtual bool getStats();
-
-        std::string _file;
+        virtual bool getStats() = 0;
+        virtual void Update() = 0;
 
     protected:
     private:

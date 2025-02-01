@@ -21,7 +21,7 @@
 #include "../../Include.hpp"
 #include "../Module.hpp"
 
-class Net: public Module
+class Net: public IModule
 {
     public:
         class Proto{
@@ -47,7 +47,7 @@ class Net: public Module
 
         std::vector<Proto *> *getProto();
 
-        void Update();
+        void Update() override;
 
         bool getStats() override;
 

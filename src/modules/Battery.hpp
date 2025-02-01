@@ -22,7 +22,7 @@
 #include "../../Include.hpp"
 #include "../Module.hpp"
 
-class Battery: public Module
+class Battery: public IModule
 {
     public:
         Battery();
@@ -32,7 +32,7 @@ class Battery: public Module
         void setBattery(std::string battery);
 
         bool getStats() override;
-        void Update();
+        void Update() override;
     protected:
         std::string _battery;
 

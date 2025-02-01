@@ -11,7 +11,7 @@
 #include "../../Include.hpp"
 #include "../Module.hpp"
 
-class Memory: public Module {
+class Memory: public IModule {
     public:
         Memory();
         ~Memory();
@@ -23,7 +23,7 @@ class Memory: public Module {
         void setMemFree(std::string mem_free);
 
         bool getStats() override;
-        void Update();
+        void Update() override;
     protected:
         std::string _tot_size;
         std::string _mem_free;

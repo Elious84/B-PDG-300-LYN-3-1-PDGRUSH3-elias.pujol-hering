@@ -23,14 +23,14 @@
 #include "../../Include.hpp"
 #include "../Module.hpp"
 
-class SysInfo: public Module{
+class SysInfo: public IModule{
     public:
         SysInfo();
         ~SysInfo(){};
 
         std::string getSys();
         std::string getKer();
-        void Update();
+        void Update() override;
 
         void setSys(std::string sys);
         void setKer(std::string ker);

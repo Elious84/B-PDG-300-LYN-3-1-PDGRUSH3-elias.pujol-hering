@@ -21,7 +21,7 @@
 #include "../../Include.hpp"
 #include "../Module.hpp"
 
-class User: public Module{
+class User: public IModule{
     public:
         User();
         ~User(){};
@@ -32,7 +32,7 @@ class User: public Module{
         void setUser(std::string user);
         void setHost(std::string host);
 
-        void Update();
+        void Update() override;
 
         bool getStats() override;
 

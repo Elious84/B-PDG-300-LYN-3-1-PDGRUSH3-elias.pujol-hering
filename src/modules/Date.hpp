@@ -21,7 +21,7 @@
 #include "../../Include.hpp"
 #include "../Module.hpp"
 
-class Date: public Module
+class Date: public IModule
 {
     public:
         Date();
@@ -34,7 +34,7 @@ class Date: public Module
         void setTime(std::string time);
 
         bool getStats() override;
-        void Update();
+        void Update() override;
     protected:
         std::string _date;
         std::string _time;
