@@ -26,32 +26,32 @@ Ncurses::~Ncurses()
 #include <string>
 #include <vector>
 
-void Ncurses::drawBox(const std::string &title,
-    const std::vector<std::string> &words)
+void Ncurses::drawBox(const std::string &title, const std::vector<std::string> &words)
 {
     int rows, cols;
     getmaxyx(stdscr, rows, cols);
-    size_t maxWidth = title.length() + 4;
     rows +=1;
-    for (size_t i = 0; i < words.size(); i++) {
-        if (words[i].length() + 4 > maxWidth) {
-            maxWidth = words[i].length() + 4;
-        }
+    int boxWidth = cols - 4;
+    if (boxWidth < static_cast<int>(title.length()) + 6) {
+        boxWidth = static_cast<int>(title.length()) + 6;
     }
 
-    int boxWidth = std::max(static_cast<int>(maxWidth), static_cast<int>(title.length() + 6));
-
-    std::string topBorder = "+--" + title
-        + std::string(boxWidth - title.length() + cols - 39, '-') + "+\n";
+    std::string topBorder = "+--" + title + " "
+                          + std::string(boxWidth - title.length() - 2, '-') + "+\n";
     printw("%s", topBorder.c_str());
-    std::string line = "|   " + std::string(boxWidth + cols - 40 , ' ') + "|\n";
-    printw("%s", line.c_str());
-    for (size_t i = 0; i < words.size(); ++i) {
-        printw("|   %-*s    |\n", boxWidth + cols - 44, words[i].c_str());
+
+
+    std::string emptyLine = "| " + std::string(boxWidth - 1, ' ') + " |\n";
+    printw("%s", emptyLine.c_str());
+
+    for (const auto &word : words) {
+        std::string truncatedWord = word.substr(0, boxWidth);
+        printw("| %-*s |\n", boxWidth - 1, truncatedWord.c_str());
     }
-    std::string bottomLine = "|   " + std::string(boxWidth + cols - 40 , ' ') + "|\n";
-    printw("%s", bottomLine.c_str());
-    std::string bottomBorder = "+" + std::string(boxWidth + cols - 37, '-') + "+\n";
+
+    printw("%s", emptyLine.c_str());
+
+    std::string bottomBorder = "+" + std::string(boxWidth + 1, '-') + "+\n";
     printw("%s", bottomBorder.c_str());
 }
 
