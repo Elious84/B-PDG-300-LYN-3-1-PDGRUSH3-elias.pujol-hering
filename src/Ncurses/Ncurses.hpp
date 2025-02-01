@@ -24,5 +24,4 @@ public:
     int stringToNumber(const std::string str);
     void getRamBox();
     void getNetworkBox();
-    protected : private:
 };
