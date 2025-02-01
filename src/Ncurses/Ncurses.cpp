@@ -73,20 +73,25 @@ void Ncurses::getBatteryBox()
     init_pair(2, COLOR_YELLOW, COLOR_BLACK);
     init_pair(3, COLOR_GREEN, COLOR_BLACK);
 
+    size_t rows, cols;
+    getmaxyx(stdscr, rows, cols); // Get the number of rows and column  
+    // Now you can use rows and cols to get the terminal size
+    printw("Terminal size: %ld rows, %ld cols\n", rows, cols);
+
     attron(COLOR_PAIR(1));
     printw("Battery Info\n");
     attroff(COLOR_PAIR(1));
 
     printw("[");
-    for (size_t i = 0; i < 100; i++){
-        if (i == batteryNb){
+    for (size_t i = 0; i < cols - 6; i++){
+        if (i == (cols - 6) * batteryNb / 100){
             printw("%ld %%", batteryNb);
         }
-        if (i < 25){
+        if (i < (cols - 6) * 25 / 100){
             attron(COLOR_PAIR(1));
             printw(".");
             attroff(COLOR_PAIR(1));
-        } else if (i < 50) {
+        } else if (i < (cols - 6) * 50 / 100) {
             attron(COLOR_PAIR(2));
             printw(".");
             attroff(COLOR_PAIR(2));
