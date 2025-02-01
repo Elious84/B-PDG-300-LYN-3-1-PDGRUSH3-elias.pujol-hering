@@ -163,9 +163,18 @@ void Ncurses::getBatteryBox()
 void Ncurses::getCpuBox()
 {
     Cpu cpu;
+    int totalHertz = 0;
 
-    // printw("CPU FREQ: %s\n", cpu.getFreq().c_str());
-    // printw("CPU MODEL: %s\n", cpu.getModele().c_str());
+    attron(COLOR_PAIR(1));
+    printw("\nCPU Info\n");
+    attroff(COLOR_PAIR(1));
+
+    printw("CPU MODEL: %s\n\n", cpu.getModele().c_str());
+    for (std::size_t i = 0; i < cpu.getHeart()->size(); i++){
+        printw("Core %s : %d Hertz\n", cpu.getHeart()->at(i)->_name.c_str(), this->stringToNumber(cpu.getHeart()->at(i)->_freq));
+        totalHertz += this->stringToNumber(cpu.getHeart()->at(i)->_freq);
+    }
+    printw("\nTotal : %ld Core -> %d Hertz\n", cpu.getHeart()->size(), totalHertz);
 }
 
 size_t Ncurses::getBoxSize()
@@ -203,6 +212,8 @@ void Ncurses::setNcurses()
 
         this->getBatteryBox();
         this->getRamBox();
+        this->getCpuBox();
+
         std::vector<std::string> System = {"Username: " + user.getUser(), "Hostname: " + user.getHost(), "Op. sys.: " + sys.getSys(), "Kernel: " + sys.getKer()};
         drawBox("System Info", System);
         printw("1 - Go to SFML\n");
