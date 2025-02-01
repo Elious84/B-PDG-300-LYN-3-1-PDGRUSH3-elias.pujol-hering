@@ -19,11 +19,23 @@
 
 Date::Date()
 {
-    //std::time_t now = std::time(nullptr);
-    //std::tm *localTime = std::localtime(&now);
-
-    _date = "";//(char *)&std::get_time(localTime, "%d/%m/%Y");
-    _time = "";//(char *)&std::get_time(localTime, "%H:%M:%S");
+    std::istringstream input_stream("");
+    std::ostringstream output_stream;
+    std::ostringstream output_stream2;
+    std::time_t now = std::time(nullptr);
+    std::tm *localTime = std::localtime(&now);
+    input_stream >> std::get_time(localTime, "%d/%m/%Y");
+    if (input_stream.fail()) {
+        std::cerr << "Failed to parse the time" << std::endl;
+    }
+    output_stream << std::put_time(localTime, "%d/%m/%Y");
+    _date = output_stream.str();
+    input_stream >> std::get_time(localTime, "%H:%M:%S");
+    if (input_stream.fail()) {
+        std::cerr << "Failed to parse the time" << std::endl;
+    }
+    output_stream2 << std::put_time(localTime, "%H:%M:%S");
+    _time = output_stream2.str();
 }
 
 std::string Date::getDate()
@@ -33,10 +45,16 @@ std::string Date::getDate()
 
 void Date::setDateUpt()
 {
-    //std::time_t now = std::time(nullptr);
-    //std::tm *localTime = std::localtime(&now);
-
-    _date = "";//(char *)&std::get_time(localTime, "%d/%m/%Y");
+    std::istringstream input_stream("");
+    std::ostringstream output_stream;
+    std::time_t now = std::time(nullptr);
+    std::tm *localTime = std::localtime(&now);
+    input_stream >> std::get_time(localTime, "%d/%m/%Y");
+    if (input_stream.fail()) {
+        std::cerr << "Failed to parse the time" << std::endl;
+    }
+    output_stream << std::put_time(localTime, "%d/%m/%Y");
+    _date = output_stream.str();
 }
 
 std::string Date::getTime()
@@ -46,10 +64,16 @@ std::string Date::getTime()
 
 void Date::setTimeUpt()
 {
-    //std::time_t now = std::time(nullptr);
-    //std::tm *localTime = std::localtime(&now);
-
-    _time = "";//(char *)&std::get_time(localTime, "%H:%M:%S");
+    std::istringstream input_stream("");
+    std::ostringstream output_stream;
+    std::time_t now = std::time(nullptr);
+    std::tm *localTime = std::localtime(&now);
+    input_stream >> std::get_time(localTime, "%H:%M:%S");
+    if (input_stream.fail()) {
+        std::cerr << "Failed to parse the time" << std::endl;
+    }
+    output_stream << std::put_time(localTime, "%H:%M:%S");
+    _time = output_stream.str();
 }
 
 void Date::setDate(std::string date)

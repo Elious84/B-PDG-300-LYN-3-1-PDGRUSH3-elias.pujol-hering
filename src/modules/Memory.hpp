@@ -20,10 +20,6 @@ class Memory: public Module {
         void setTotSizeUpt();
         void setTotSize(std::string tot_size);
 
-        std::string getMemUse();
-        void setMemUseUpt();
-        void setMemUse(std::string mem_use);
-
         std::string getMemFree();
         void setMemFreeUpt();
         void setMemFree(std::string mem_free);
@@ -31,7 +27,6 @@ class Memory: public Module {
         bool getStats() override;
     protected:
         std::string _tot_size;
-        std::string _mem_use;
         std::string _mem_free;
 };
 
