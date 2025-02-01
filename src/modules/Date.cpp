@@ -25,13 +25,13 @@ Date::Date()
     std::time_t now = std::time(nullptr);
     std::tm *localTime = std::localtime(&now);
     input_stream >> std::get_time(localTime, "%d/%m/%Y");
-    if (input_stream.fail()) {
+    if (input_stream.fail()){
         std::cerr << "Failed to parse the time" << std::endl;
     }
     output_stream << std::put_time(localTime, "%d/%m/%Y");
     _date = output_stream.str();
     input_stream >> std::get_time(localTime, "%H:%M:%S");
-    if (input_stream.fail()) {
+    if (input_stream.fail()){
         std::cerr << "Failed to parse the time" << std::endl;
     }
     output_stream2 << std::put_time(localTime, "%H:%M:%S");
