@@ -17,29 +17,17 @@
 #include <iostream>
 
 class Module {
-    sf::RectangleShape shape;
-    sf::Text text;
-    std::string label;
-    int id;
-    sf::Vector2f originalPosition;
+    public:
+        Module(float width, float height, float posY, int moduleId, const std::string& moduleLabel, sf::Color color, const sf::Font& font);
+        ~Module() = default;
 
-    Module(float width, float height, float posY, int moduleId, const std::string& moduleLabel, sf::Color color, const sf::Font& font): label(moduleLabel), id(moduleId), originalPosition(0, posY) {
-        shape.setSize(sf::Vector2f(width, height));
-        shape.setPosition(0, posY);
-        shape.setFillColor(color);
+        void updateTextPosition();
 
-        text.setFont(font);
-        text.setString(label);
-        text.setCharacterSize(24);
-        text.setFillColor(sf::Color::Black);
-        text.setPosition(shape.getPosition().x + 10.f, shape.getPosition().y + 10.f);
-    }
-
-    ~Module() = default;
-
-    void updateTextPosition() {
-        text.setPosition(shape.getPosition().x + 10.f, shape.getPosition().y + 10.f);
-    }
+        sf::RectangleShape shape;
+        sf::Text text;
+        std::string label;
+        int id;
+        sf::Vector2f originalPosition;
 };
 
 class Sfml {
@@ -47,7 +35,13 @@ class Sfml {
         Sfml();
         ~Sfml() = default;
 
+        void createModules();
         void run();
+        void handleEvents();
+        void onMousePressed(int x, int y);
+        void onMouseDragged(int y);
+        void onMouseReleased();
+
 
 
     private:

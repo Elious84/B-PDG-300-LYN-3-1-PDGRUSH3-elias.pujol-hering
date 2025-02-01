@@ -12,7 +12,7 @@
 #include "./modules/Net.hpp"
 #include "./modules/SysInfo.hpp"
 #include "./modules/User.hpp"
-
+#include "./sfml/Sfml.hpp"
 
 int main()
 {
@@ -26,6 +26,7 @@ int main()
     module->add(new SysInfo);
     module->add(new User);
     std::string str;
+    Sfml sfml;
 
     while (true){
         std::cout << "Choose a display option :" << std::endl << "1 - nCurses" << std::endl << "2 - SFML" << std::endl << "-> \0";
@@ -38,7 +39,7 @@ int main()
         if (str == "2") {
             // open sfml
             std::cout << "OPENING SFML :" << std::endl;
-            //Sfml sfml;
+            sfml.run();
         }
         if (str == "exit") {
             break;
