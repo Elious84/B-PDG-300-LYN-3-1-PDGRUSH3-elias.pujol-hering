@@ -235,7 +235,8 @@ void Ncurses::getCpuBox()
 
     std::string emptyLine = "| " + std::string(boxWidth - 1, ' ') + " |\n";
     printw("%s", emptyLine.c_str());
-    std::string emptyLine_2 = "" + std::string(boxWidth - 47, ' ') + " |\n";
+    int result_3 = cpu.getModele().length();
+    std::string emptyLine_2 = "" + std::string(boxWidth - result_3 - 12, ' ') + " |\n";
     printw("| CPU MODEL: %s%s", cpu.getModele().c_str(), emptyLine_2.c_str());
     printw("%s", emptyLine.c_str());
     for (std::size_t i = 0; i < cpu.getHeart()->size(); i++){
@@ -301,11 +302,13 @@ void Ncurses::setNcurses()
     bool printBattery = true;
     bool printRam = true;
     bool printCpu = true;
-    bool printNetwork = true;
+    bool printNetwork = false;
     bool printUser = true;
 
     initscr();
     nodelay(stdscr, TRUE);
+    timeout(1000);
+    keypad(stdscr, TRUE);
     if (!has_colors()) {
         printw("Your terminal does not support colors.\n");
         getch();
@@ -314,7 +317,6 @@ void Ncurses::setNcurses()
     start_color();
     while (true){
         clear();
-
         if (printBattery == true)
             this->getBatteryBox();
         if (printRam == true)
@@ -327,7 +329,6 @@ void Ncurses::setNcurses()
             std::vector<std::string> System = {"Username: " + user.getUser(), "Hostname: " + user.getHost(), "Op. sys.: " + sys.getSys(), "Kernel: " + sys.getKer()};
             drawBox("System Info", System);
         }
-        printw("6 - Go to SFML\n");
         int ch = getch();
         switch (ch) {
             case '1':
@@ -350,7 +351,6 @@ void Ncurses::setNcurses()
             default:
                 break;
         }
-        usleep(1000000);
     }
     endwin();
 }
