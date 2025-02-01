@@ -12,6 +12,7 @@ SRC = ./src/Main.cpp\
 	./src/modules/User.cpp\
 	./src/modules/SysInfo.cpp\
 	./src/modules/Date.cpp\
+	./src/Ncurses.cpp
 
 OBJ = $(SRC:.cpp=.o)
 
@@ -21,7 +22,7 @@ FLAGS = -std=c++20 -Wall -Wextra -Werror
 
 all: $(NAME)
 $(NAME):
-	g++ $(FLAGS) -o $(NAME) $(SRC)
+	g++ $(FLAGS) -o $(NAME) $(SRC) -lncurses
 
 clean: $(shell rm -f $(OBJ))
 
