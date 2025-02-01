@@ -79,22 +79,42 @@ void Ncurses::getRamBox()
     rows += 1;
 
     attron(COLOR_PAIR(1));
-    printw("\nRAM Info\n");
+    std::string title = "RAM Info";
     attroff(COLOR_PAIR(1));
+    getmaxyx(stdscr, rows, cols);
+    rows +=1;
+    int boxWidth = cols - 4;
+    if (boxWidth < static_cast<int>(title.length()) + 6) {
+        boxWidth = static_cast<int>(title.length()) + 6;
+    }
+
+    start_color();
+    init_pair(1, COLOR_RED, COLOR_BLACK);
+    printw("+--");
+    attron(COLOR_PAIR(1));
+    printw("%s", title.c_str());
+    attroff(COLOR_PAIR(1));
+    printw(" %s+\n", std::string(boxWidth - title.length() - 2, '-').c_str());
+
+
+    std::string emptyLine = "| " + std::string(boxWidth - 1, ' ') + " |\n";
+    printw("%s", emptyLine.c_str());
+
 
     char caracter = '|';
 
-    printw("[");
-    for (size_t i = 0; i < cols - 10; i++){
-        if (i == (cols - 10) * percentage / 100){
+
+    printw("| [");
+    for (size_t i = 0; i < cols - 15; i++){
+        if (i == (cols - 15) * percentage / 100){
             printw("%d %%", percentage);
             caracter = '.';
         }
-        if (i < (cols - 10) * 25 / 100){
+        if (i < (cols - 15) * 25 / 100){
             attron(COLOR_PAIR(1));
             printw("%c", caracter);
             attroff(COLOR_PAIR(1));
-        } else if (i < (cols - 10) * 50 / 100) {
+        } else if (i < (cols - 15) * 50 / 100) {
             attron(COLOR_PAIR(2));
             printw("%c", caracter);
             attroff(COLOR_PAIR(2));
@@ -104,9 +124,9 @@ void Ncurses::getRamBox()
             attroff(COLOR_PAIR(3));
         }
     }
-    printw("]\n");
-
-    printw("RAM Usage: ");
+    printw("]     |\n");
+    printw("%s", emptyLine.c_str());
+    printw("| RAM Usage: ");
     if (percentage < 25)
         attron(COLOR_PAIR(3));
     else if (percentage < 50)
@@ -115,7 +135,12 @@ void Ncurses::getRamBox()
         attron(COLOR_PAIR(3));
     printw("%d", ramTotal - ramFree);
     attroff(COLOR_PAIR(1));
-    printw(" / %dKB, %dKB free.\n", ramTotal, ramFree);
+    std::string emptyLine_2 = "" + std::string(boxWidth - 49, ' ') + " |\n";
+    printw(" / %dKB, %dKB free.", ramTotal, ramFree);
+    printw("%s", emptyLine_2.c_str());
+    printw("%s", emptyLine.c_str());
+    std::string bottomBorder = "+" + std::string(boxWidth + 1, '-') + "+\n";
+    printw("%s", bottomBorder.c_str());
 }
 
 void Ncurses::getBatteryBox()
@@ -132,22 +157,41 @@ void Ncurses::getBatteryBox()
     rows += 1;
 
     attron(COLOR_PAIR(1));
-    printw("Battery Info\n");
+    std::string title = "Battery Info";
     attroff(COLOR_PAIR(1));
+    getmaxyx(stdscr, rows, cols);
+    rows +=1;
+    int boxWidth = cols - 4;
+    if (boxWidth < static_cast<int>(title.length()) + 6) {
+        boxWidth = static_cast<int>(title.length()) + 6;
+    }
+
+    start_color();
+    init_pair(1, COLOR_RED, COLOR_BLACK);
+    printw("+--");
+    attron(COLOR_PAIR(1));
+    printw("%s", title.c_str());
+    attroff(COLOR_PAIR(1));
+    printw(" %s+\n", std::string(boxWidth - title.length() - 2, '-').c_str());
+
+
+    std::string emptyLine = "| " + std::string(boxWidth - 1, ' ') + " |\n";
+    printw("%s", emptyLine.c_str());
+
 
     char caracter = '|';
 
-    printw("[");
-    for (size_t i = 0; i < cols - 10; i++){
-        if (i == (cols - 10) * batteryNb / 100){
+    printw("| [");
+    for (size_t i = 0; i < cols - 15; i++){
+        if (i == (cols - 15) * batteryNb / 100){
             printw("%ld %%", batteryNb);
             caracter = '.';
         }
-        if (i < (cols - 10) * 25 / 100){
+        if (i < (cols - 15) * 25 / 100){
             attron(COLOR_PAIR(1));
             printw("%c", caracter);
             attroff(COLOR_PAIR(1));
-        } else if (i < (cols - 10) * 50 / 100) {
+        } else if (i < (cols - 15) * 50 / 100) {
             attron(COLOR_PAIR(2));
             printw("%c", caracter);
             attroff(COLOR_PAIR(2));
@@ -157,7 +201,10 @@ void Ncurses::getBatteryBox()
             attroff(COLOR_PAIR(3));
         }
     }
-    printw("]\n");
+    printw("]     |\n");
+    printw("%s", emptyLine.c_str());
+    std::string bottomBorder = "+" + std::string(boxWidth + 1, '-') + "+\n";
+    printw("%s", bottomBorder.c_str());
 }
 
 void Ncurses::getCpuBox()
