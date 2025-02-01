@@ -13,11 +13,21 @@
 
 class Cpu: public Module {
     public:
-        Cpu(std::string = "/proc/cpuinfo");
+        Cpu();
         ~Cpu();
 
+        std::string getModele();
+        void setModeleUpt();
+        void setModele(std::string modele);
+
+        std::string getFreq();
+        void setFreqUpt();
+        void setFreq(std::string freq);
+
+        bool getStats() override;
     protected:
-    private:
+        std::string _modele;
+        std::string _freq;
 };
 
 #endif /* !CPU_HPP_ */

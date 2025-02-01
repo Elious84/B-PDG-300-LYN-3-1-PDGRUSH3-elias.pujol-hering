@@ -9,6 +9,9 @@ SRC = ./src/Main.cpp\
 	./src/Module.cpp\
 	./src/modules/Cpu.cpp\
 	./src/modules/Memory.cpp\
+	./src/modules/User.cpp\
+	./src/modules/SysInfo.cpp\
+	./src/modules/Date.cpp\
 
 OBJ = $(SRC:.cpp=.o)
 

@@ -21,7 +21,7 @@ Module::~Module()
 {
 }
 
-bool Module::getStats() {
+bool Module::getStats(){
     std::string _data;
     std::ifstream f(_file); // proc/meminfo gives RAM stats
 

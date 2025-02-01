@@ -16,7 +16,7 @@ class Module {
         Module(std::string);
         ~Module();
 
-        bool getStats();
+        virtual bool getStats();
 
         std::string _file;
 

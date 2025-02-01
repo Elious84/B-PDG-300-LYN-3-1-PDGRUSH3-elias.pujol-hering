@@ -11,5 +11,10 @@
 #include <fstream>
 #include <iostream>
 #include <string>
+#include <unistd.h>
+#include <cstdlib>
+#include <sys/utsname.h>
+#include <iomanip>
+#include <ctime>
 
 #endif /* !INCLUDE_HPP_ */

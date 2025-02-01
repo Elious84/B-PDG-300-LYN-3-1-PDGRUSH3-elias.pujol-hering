@@ -13,11 +13,27 @@
 
 class Memory: public Module {
     public:
-        Memory(std::string = "/proc/meminfo");
+        Memory();
         ~Memory();
 
+        std::string getTotSize();
+        void setTotSizeUpt();
+        void setTotSize(std::string tot_size);
+
+        std::string getMemUse();
+        void setMemUseUpt();
+        void setMemUse(std::string mem_use);
+
+        std::string getMemFree();
+        void setMemFreeUpt();
+        void setMemFree(std::string mem_free);
+
+        bool getStats() override;
     protected:
-    private:
+        std::string _tot_size;
+        std::string _mem_use;
+        std::string _mem_free;
 };
 
 #endif /* !MEMORY_HPP_ */
+

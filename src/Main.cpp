@@ -8,6 +8,9 @@
 #include "../Include.hpp"
 #include "./modules/Cpu.hpp"
 #include "./modules/Memory.hpp"
+#include "./modules/Date.hpp"
+#include "./modules/SysInfo.hpp"
+#include "./modules/User.hpp"
 
 
 int main()
@@ -15,6 +18,9 @@ int main()
     std::string str;
     Cpu cpu;
     Memory mem;
+    Date date;
+    SysInfo sys;
+    User usr;
 
     std::cout << "Choose a display option :" << std::endl << "1 - nCurses" << std::endl << "2 - SFML" << std::endl;
 
@@ -25,7 +31,21 @@ int main()
         std::cout << "SHOULD OPEN NCURSES" << std::endl;
     }
     if (str == "2") {
-        // open SFML
         std::cout << "SHOULD OPEN SFML" << std::endl;
+    }
+    if (str == "cpu") {
+        cpu.getStats();
+    }
+    if (str == "date") {
+        date.getStats();
+    }
+    if (str == "mem") {
+        mem.getStats();
+    }
+    if (str == "sys") {
+        sys.getStats();
+    }
+    if (str == "usr") {
+        usr.getStats();
     }
 }
