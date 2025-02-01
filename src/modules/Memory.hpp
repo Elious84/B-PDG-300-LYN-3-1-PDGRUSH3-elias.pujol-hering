@@ -8,8 +8,8 @@
 #ifndef MEMORY_HPP_
 #define MEMORY_HPP_
 
-#include "Include.hpp"
-#include "Module.hpp"
+#include "../../Include.hpp"
+#include "../Module.hpp"
 
 class Memory: public Module {
     public:

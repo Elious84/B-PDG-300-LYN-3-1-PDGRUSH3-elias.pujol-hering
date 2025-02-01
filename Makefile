@@ -5,7 +5,10 @@
 ## Makefile
 ##
 
-SRC = *.cpp
+SRC = ./src/Main.cpp\
+	./src/Module.cpp\
+	./src/modules/Cpu.cpp\
+	./src/modules/Memory.cpp\
 
 OBJ = $(SRC:.cpp=.o)
 

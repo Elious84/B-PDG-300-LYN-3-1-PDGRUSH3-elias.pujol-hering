@@ -8,8 +8,8 @@
 #ifndef CPU_HPP_
 #define CPU_HPP_
 
-#include "Include.hpp"
-#include "Module.hpp"
+#include "../../Include.hpp"
+#include "../Module.hpp"
 
 class Cpu: public Module {
     public:

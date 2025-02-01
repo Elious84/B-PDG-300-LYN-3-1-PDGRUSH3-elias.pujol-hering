@@ -5,9 +5,9 @@
 ** Main
 */
 
-#include "Include.hpp"
-#include "Cpu.hpp"
-#include "Memory.hpp"
+#include "../Include.hpp"
+#include "./modules/Cpu.hpp"
+#include "./modules/Memory.hpp"
 
 
 int main()
