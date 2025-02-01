@@ -79,26 +79,28 @@ void Ncurses::getRamBox()
     rows += 1;
 
     attron(COLOR_PAIR(1));
-    printw("\nRaw Info\n");
+    printw("\nRAM Info\n");
     attroff(COLOR_PAIR(1));
 
+    char caracter = '|';
 
     printw("[");
-    for (size_t i = 0; i < cols - 6; i++){
-        if (i == (cols - 6) * percentage / 100){
+    for (size_t i = 0; i < cols - 10; i++){
+        if (i == (cols - 10) * percentage / 100){
             printw("%d %%", percentage);
+            caracter = '.';
         }
-        if (i < (cols - 6) * 25 / 100){
+        if (i < (cols - 10) * 25 / 100){
             attron(COLOR_PAIR(1));
-            printw("|");
+            printw("%c", caracter);
             attroff(COLOR_PAIR(1));
-        } else if (i < (cols - 6) * 50 / 100) {
+        } else if (i < (cols - 10) * 50 / 100) {
             attron(COLOR_PAIR(2));
-            printw("|");
+            printw("%c", caracter);
             attroff(COLOR_PAIR(2));
         } else {
             attron(COLOR_PAIR(3));
-            printw("|");
+            printw("%c", caracter);
             attroff(COLOR_PAIR(3));
         }
     }
@@ -133,22 +135,25 @@ void Ncurses::getBatteryBox()
     printw("Battery Info\n");
     attroff(COLOR_PAIR(1));
 
+    char caracter = '|';
+
     printw("[");
-    for (size_t i = 0; i < cols - 6; i++){
-        if (i == (cols - 6) * batteryNb / 100){
+    for (size_t i = 0; i < cols - 10; i++){
+        if (i == (cols - 10) * batteryNb / 100){
             printw("%ld %%", batteryNb);
+            caracter = '.';
         }
-        if (i < (cols - 6) * 25 / 100){
+        if (i < (cols - 10) * 25 / 100){
             attron(COLOR_PAIR(1));
-            printw(".");
+            printw("%c", caracter);
             attroff(COLOR_PAIR(1));
-        } else if (i < (cols - 6) * 50 / 100) {
+        } else if (i < (cols - 10) * 50 / 100) {
             attron(COLOR_PAIR(2));
-            printw(".");
+            printw("%c", caracter);
             attroff(COLOR_PAIR(2));
         } else {
             attron(COLOR_PAIR(3));
-            printw(".");
+            printw("%c", caracter);
             attroff(COLOR_PAIR(3));
         }
     }
