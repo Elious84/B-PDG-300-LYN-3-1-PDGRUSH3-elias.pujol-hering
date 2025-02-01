@@ -203,14 +203,12 @@ void Ncurses::setNcurses()
 
         this->getBatteryBox();
         this->getRamBox();
-        refresh();
         std::vector<std::string> System = {"Username: " + user.getUser(), "Hostname: " + user.getHost(), "Op. sys.: " + sys.getSys(), "Kernel: " + sys.getKer()};
         drawBox("System Info", System);
         printw("1 - Go to SFML\n");
-        refresh();
         if (getch() == '1')
             break;;
-        usleep(100000);
+        usleep(1000000);
     }
     endwin();
 }
