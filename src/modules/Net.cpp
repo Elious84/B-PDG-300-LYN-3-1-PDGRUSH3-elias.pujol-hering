@@ -17,84 +17,117 @@
 
 #include "Net.hpp"
 
-Net::Net()
+Net::Net(): list()
 {
-    std::ifstream netinfo("/proc/net/dev");
+    std::ifstream ipinfo("/etc/hosts");
     std::string line;
-    std::size_t z = 0;
-    while (std::getline(netinfo, line)) {
-        if (line.find("wlo1") != std::string::npos){
-            _r_byte.assign("");
-            for (std::size_t i = line.find(":") + 2; i < line.length(); i++){
-                if (line.at(i) == ' '){
-                    z = i;
+    _ip.assign("");
+    while (std::getline(ipinfo, line)){
+        if (line.find("localhost") != std::string::npos)
+            for (std::size_t i = 0; i < line.length(); i++){
+                if (line.at(i) == ' ' || line.at(i) == '\t' || line.at(i) == ':'){
                     break;
-                } else
-                    _r_byte.append({line.at(i)});
+                }
+                _ip.append({line.at(i)});
             }
-            _r_packets.assign("");
-            for (std::size_t i = z + 1; i < line.length(); i++){
-                if (line.at(i) == ' '){
-                    break;
-                } else
-                    _r_packets.append({line.at(i)});
-            }
+    }
 
-            break;
+    std::ifstream netinfo("/proc/net/dev");
+    std::string line2;
+    std::string str;
+    while (std::getline(netinfo, line)){
+        if (line.find(":") != std::string::npos){
+            Proto *tmp = new Proto;
+            tmp->_name = line.substr(0, line.find(":"));
+            tmp->_r_byte = Net::get_nbr(line.substr(line.find(":") + 1));
+            tmp->_r_packets = Net::get_nbr(line.substr(line.find(tmp->_r_byte) + tmp->_r_byte.length()));
+            tmp->_r_err = Net::get_nbr(line.substr(line.find(tmp->_r_packets) + tmp->_r_packets.length()));
+            tmp->_r_drop = Net::get_nbr(line.substr(line.find(tmp->_r_err) + tmp->_r_err.length()));
+            str = tmp->_r_err;
+            for (int i = 0; i < 4; i++)
+                str = Net::get_nbr(line.substr(line.find(str) + str.length()));
+            tmp->_t_byte = Net::get_nbr(line.substr(line.find(str) + str.length()));
+            tmp->_t_packets = Net::get_nbr(line.substr(line.find(tmp->_t_byte) + tmp->_t_byte.length()));
+            tmp->_t_err = Net::get_nbr(line.substr(line.find(tmp->_t_packets) + tmp->_t_packets.length()));
+            tmp->_t_drop = Net::get_nbr(line.substr(line.find(tmp->_t_err) + tmp->_t_err.length()));
+            list.push_back(tmp);
         }
     }
 }
 
-std::string Net::getRByte()
+std::string Net::get_nbr(std::string str)
 {
-    return _r_byte;
+    std::string ret;
+    std::size_t j = 0;
+
+    ret.assign("");
+    for (; j < str.length() && ('0' >= str.at(j) || str.at(j) >= '9'); j++);
+    for (;j < str.length() && '0' <= str.at(j) && str.at(j) <= '9'; j++){
+        ret.append({str.at(j)});
+    }
+    if (ret.compare("") == 0)
+        ret.assign("0");
+    return ret;
 }
 
-void Net::setRByte(std::string r_byte)
+std::vector<Net::Proto *> *Net::getProto()
 {
-    _r_byte = r_byte;
+    return &list;
 }
 
-std::string Net::getRPackets()
+std::string Net::getIp()
 {
-    return _r_packets;
+    return _ip;
 }
 
-void Net::setRPackets(std::string r_packets)
+void Net::setIp(std::string ip)
 {
-    _r_packets = r_packets;
+    _ip = ip;
 }
 
 bool Net::getStats()
 {
-    std::cout << "RETREIVE: " << _r_byte << " bytes " << _r_packets << " packets" << std::endl;
+    std::vector<Proto *> *tmp = getProto();
+
+    for (std::size_t i = 0; i < tmp->size(); i++){
+        std::cout << tmp->at(i)->_name << " " << tmp->at(i)->_r_byte << " " << tmp->at(i)->_r_packets << " " << tmp->at(i)->_r_err << " " << tmp->at(i)->_r_drop << " " << tmp->at(i)->_t_byte << " " << tmp->at(i)->_t_packets << " " << tmp->at(i)->_t_err << " " << tmp->at(i)->_t_drop << std::endl;
+    }
     return true;
 }
 
 void Net::Update()
 {
-    std::ifstream netinfo("/proc/net/dev");
+    std::ifstream ipinfo("/etc/hosts");
     std::string line;
-    std::size_t z = 0;
-    while (std::getline(netinfo, line)) {
-        if (line.find("wlo1") != std::string::npos){
-            _r_byte.assign("");
-            for (std::size_t i = line.find(":") + 2; i < line.length(); i++){
-                if (line.at(i) == ' '){
-                    z = i;
+    _ip.assign("");
+    while (std::getline(ipinfo, line)){
+        if (line.find("localhost") != std::string::npos)
+            for (std::size_t i = 0; i < line.length(); i++){
+                if (line.at(i) == ' ' || line.at(i) == '\t' || line.at(i) == ':'){
                     break;
-                } else
-                    _r_byte.append({line.at(i)});
+                }
+                _ip.append({line.at(i)});
             }
-            _r_packets.assign("");
-            for (std::size_t i = z + 1; i < line.length(); i++){
-                if (line.at(i) == ' '){
-                    break;
-                } else
-                    _r_packets.append({line.at(i)});
-            }
+    }
 
-            break;
+    std::ifstream netinfo("/proc/net/dev");
+    std::string line2;
+    std::string str;
+    while (std::getline(netinfo, line)){
+        if (line.find(":") != std::string::npos){
+            Proto *tmp = new Proto;
+            tmp->_name = line.substr(0, line.find(":"));
+            tmp->_r_byte = Net::get_nbr(line.substr(line.find(":") + 1));
+            tmp->_r_packets = Net::get_nbr(line.substr(line.find(tmp->_r_byte) + 1));
+            tmp->_r_err = Net::get_nbr(line.substr(line.find(tmp->_r_packets) + 1));
+            tmp->_r_drop = Net::get_nbr(line.substr(line.find(tmp->_r_err) + 1));
+            str = tmp->_r_err;
+            for (int i = 0; i < 4; i++)
+                str = Net::get_nbr(line.substr(line.find(str) + 1));
+            tmp->_t_byte = Net::get_nbr(line.substr(line.find(str) + 1));
+            tmp->_t_packets = Net::get_nbr(line.substr(line.find(tmp->_t_byte) + 1));
+            tmp->_t_err = Net::get_nbr(line.substr(line.find(tmp->_t_packets) + 1));
+            tmp->_t_drop = Net::get_nbr(line.substr(line.find(tmp->_t_err) + 1));
         }
     }
 }

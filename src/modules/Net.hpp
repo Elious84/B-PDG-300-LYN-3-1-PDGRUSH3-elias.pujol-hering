@@ -24,21 +24,37 @@
 class Net: public Module
 {
     public:
+        class Proto{
+            public:
+                Proto(){};
+                ~Proto(){};
+
+                std::string _name;
+                std::string _r_byte;
+                std::string _r_packets;
+                std::string _r_err;
+                std::string _r_drop;
+                std::string _t_byte;
+                std::string _t_packets;
+                std::string _t_err;
+                std::string _t_drop;
+        };
         Net();
-        ~Net(){};
+        ~Net(){for (std::size_t i = 0; list.size() > i; i++){delete list.at(i);}};
 
-        std::string getRByte();
-        void setRByte(std::string r_byte);
+        std::string getIp();
+        void setIp(std::string ip);
 
-        std::string getRPackets();
-        void setRPackets(std::string r_packets);
+        std::vector<Proto *> *getProto();
 
         void Update();
 
         bool getStats() override;
+
+        static std::string get_nbr(std::string str);
     protected:
-        std::string _r_byte;
-        std::string _r_packets;
+        std::vector<Proto *> list;
+        std::string _ip;
 };
 
 #endif

@@ -16,5 +16,6 @@
 #include <sys/utsname.h>
 #include <iomanip>
 #include <ctime>
+#include <vector>
 
 #endif /* !INCLUDE_HPP_ */
