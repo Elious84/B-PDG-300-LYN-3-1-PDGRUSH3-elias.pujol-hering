@@ -28,8 +28,10 @@ Ncurses::~Ncurses()
 void Ncurses::drawBox(const std::string &title,
     const std::vector<std::string> &words)
 {
+    int rows, cols;
+    getmaxyx(stdscr, rows, cols);
     size_t maxWidth = title.length() + 4;
-
+    rows +=1;
     for (size_t i = 0; i < words.size(); i++) {
         if (words[i].length() + 4 > maxWidth) {
             maxWidth = words[i].length() + 4;
@@ -39,16 +41,16 @@ void Ncurses::drawBox(const std::string &title,
     int boxWidth = std::max(static_cast<int>(maxWidth), static_cast<int>(title.length() + 6));
 
     std::string topBorder = "+--" + title
-        + std::string(boxWidth - title.length() + 1, '-') + "+\n";
+        + std::string(boxWidth - title.length() + cols - 39, '-') + "+\n";
     printw("%s", topBorder.c_str());
-    std::string line = "|   " + std::string(boxWidth , ' ') + "|\n";
+    std::string line = "|   " + std::string(boxWidth + cols - 40 , ' ') + "|\n";
     printw("%s", line.c_str());
     for (size_t i = 0; i < words.size(); ++i) {
-        printw("|   %-*s    |\n", boxWidth - 4, words[i].c_str());
+        printw("|   %-*s    |\n", boxWidth + cols - 44, words[i].c_str());
     }
-    std::string bottomLine = "|   " + std::string(boxWidth , ' ') + "|\n";
+    std::string bottomLine = "|   " + std::string(boxWidth + cols - 40 , ' ') + "|\n";
     printw("%s", bottomLine.c_str());
-    std::string bottomBorder = "+" + std::string(boxWidth + 3, '-') + "+\n";
+    std::string bottomBorder = "+" + std::string(boxWidth + cols - 37, '-') + "+\n";
     printw("%s", bottomBorder.c_str());
 }
 
