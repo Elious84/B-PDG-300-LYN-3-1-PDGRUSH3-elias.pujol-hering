@@ -13,6 +13,7 @@ SRC = ./src/Main.cpp\
 	./src/modules/SysInfo.cpp\
 	./src/modules/Date.cpp\
 	./src/modules/Battery.cpp\
+	./src/modules/Net.cpp\
 	./src/Ncurses/Ncurses.cpp
 
 OBJ = $(SRC:.cpp=.o)

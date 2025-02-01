@@ -10,6 +10,7 @@
 #include "./modules/Date.hpp"
 #include "./modules/SysInfo.hpp"
 #include "./modules/User.hpp"
+#include "./modules/Net.hpp"
 #include "./Ncurses/Ncurses.hpp"
 
 int main()
@@ -21,6 +22,7 @@ int main()
     SysInfo sys;
     User usr;
     Ncurses ncurse;
+    Net net;
 
     std::cout << "Choose a display option :" << std::endl << "1 - nCurses" << std::endl << "2 - SFML" << std::endl;
     std::getline(std::cin, str);
@@ -46,5 +48,8 @@ int main()
     }
     if (str == "usr") {
         usr.getStats();
+    }
+    if (str == "net") {
+        net.getStats();
     }
 }
