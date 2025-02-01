@@ -47,6 +47,6 @@ void Cpu::Update()
 
 bool Cpu::getStats()
 {
-    std::cout << "MODELE CPU: " << getModele() << "\nFRENQENCY: " << getFreq() << std::endl;
+    std::cout << "MODELE CPU: " << getModele() << std::endl;
     return true;
 }
