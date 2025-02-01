@@ -235,7 +235,8 @@ void Ncurses::getCpuBox()
 
     std::string emptyLine = "| " + std::string(boxWidth - 1, ' ') + " |\n";
     printw("%s", emptyLine.c_str());
-    std::string emptyLine_2 = "" + std::string(boxWidth - 47, ' ') + " |\n";
+    int result_3 = cpu.getModele().length();
+    std::string emptyLine_2 = "" + std::string(boxWidth - result_3 - 12, ' ') + " |\n";
     printw("| CPU MODEL: %s%s", cpu.getModele().c_str(), emptyLine_2.c_str());
     printw("%s", emptyLine.c_str());
     for (std::size_t i = 0; i < cpu.getHeart()->size(); i++){
