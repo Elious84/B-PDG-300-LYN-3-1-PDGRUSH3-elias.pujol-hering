@@ -10,6 +10,7 @@
 #include "../modules/User.hpp"
 #include "../modules/SysInfo.hpp"
 #include "../modules/Cpu.hpp"
+#include "../modules/Battery.hpp"
 #include <cstddef>
 
 Ncurses::Ncurses()
@@ -50,32 +51,50 @@ void Ncurses::drawBox(const std::string &title,
     printw("%s", bottomBorder.c_str());
 }
 
+int Ncurses::getBatteryPercentage(const std::string str)
+{
+    std::string ret;
+    size_t j = 0;
+
+    for (; j < str.length() && !isdigit(str.at(j)); j++);
+    for (; j < str.length() && isdigit(str.at(j)); j++) {
+        ret += str.at(j);
+    }
+    return std::stoi(ret);
+}
 
 void Ncurses::getBatteryBox()
 {
-    int fakebattery = 83;
+    Battery battery;
+    size_t batteryNb = this->getBatteryPercentage(battery.getBattery());
+    battery.Update();
 
-    printw("\n");
-    printw("\n");
-    printw("\n");
-    printw("\n");
-    printw("\n");
-    printw("\n");
-    printw("\n");
-    printw("\n");
-    printw("\n");
-    printw("\n");
     init_pair(1, COLOR_RED, COLOR_BLACK);
+    init_pair(2, COLOR_YELLOW, COLOR_BLACK);
+    init_pair(3, COLOR_GREEN, COLOR_BLACK);
+
     attron(COLOR_PAIR(1));
-    printw("Battery Info");
+    printw("Battery Info\n");
     attroff(COLOR_PAIR(1));
+
     printw("[");
-    for (int i = 0; i < 100; i++){
-        if (i == fakebattery){
-            printw("%d %%", fakebattery);
-            i += 3;
+    for (size_t i = 0; i < 100; i++){
+        if (i == batteryNb){
+            printw("%ld %%", batteryNb);
         }
-        printw(".");
+        if (i < 25){
+            attron(COLOR_PAIR(1));
+            printw(".");
+            attroff(COLOR_PAIR(1));
+        } else if (i < 50) {
+            attron(COLOR_PAIR(2));
+            printw(".");
+            attroff(COLOR_PAIR(2));
+        } else {
+            attron(COLOR_PAIR(3));
+            printw(".");
+            attroff(COLOR_PAIR(3));
+        }
     }
     printw("]\n");
 }
@@ -84,16 +103,6 @@ void Ncurses::getCpuBox()
 {
     Cpu cpu;
 
-    printw("\n");
-    printw("\n");
-    printw("\n");
-    printw("\n");
-    printw("\n");
-    printw("\n");
-    printw("\n");
-    printw("\n");
-    printw("\n");
-    printw("\n");
     // printw("CPU FREQ: %s\n", cpu.getFreq().c_str());
     // printw("CPU MODEL: %s\n", cpu.getModele().c_str());
 }
@@ -121,19 +130,25 @@ void Ncurses::setNcurses()
     SysInfo sys;
 
     initscr();
+    nodelay(stdscr, TRUE);
     if (!has_colors()) {
         printw("Your terminal does not support colors.\n");
         getch();
         return;
     }
-    this->getBatteryBox();
     start_color();
-    init_pair(1, COLOR_YELLOW, COLOR_GREEN);
-    attron(COLOR_PAIR(1));
-    // refresh();
-    std::vector<std::string> System = {user.getUser().c_str(), user.getHost().c_str(), sys.getSys().c_str(), sys.getKer().c_str()};
-    drawBox("System Info", System);
-    refresh();
-    getch();
+    while (true){
+        clear();
+
+        this->getBatteryBox();
+        refresh();
+        std::vector<std::string> System = {"Username: " + user.getUser(), "Hostname: " + user.getHost(), "Op. sys.: " + sys.getSys(), "Kernel: " + sys.getKer()};
+        drawBox("System Info", System);
+        printw("1 - Go to SFML\n");
+        refresh();
+        if (getch() == '1')
+            break;;
+        usleep(100000);
+    }
     endwin();
 }
