@@ -7,7 +7,7 @@
 
 #include "Cpu.hpp"
 
-Cpu::Cpu()
+Cpu::Cpu(): list()
 {
     std::ifstream cpuinfo("/proc/cpuinfo");
     std::string line;
@@ -17,10 +17,26 @@ Cpu::Cpu()
             break;
         }
     }
+    std::ifstream cpu1info("/proc/cpuinfo");
+    std::string line2;
+    Heart *tmp;
+    while (std::getline(cpu1info, line2)){
+        if (line2.find("processor") != std::string::npos){
+            tmp = new Heart;
+            tmp->_name = line2.substr(line2.find(":") + 2);
+        }
+        if (line2.find("cpu MHz") != std::string::npos){
+            tmp->_freq = line2.substr(line2.find(":") + 2);
+            list.push_back(tmp);
+        }
+    }
 }
 
 Cpu::~Cpu()
 {
+    for (std::size_t i = 0; list.size() > i; i++){
+        delete list.at(i);
+    }
 }
 
 std::string Cpu::getModele()
@@ -37,16 +53,37 @@ void Cpu::Update()
 {
     std::ifstream cpuinfo("/proc/cpuinfo");
     std::string line;
-    while (std::getline(cpuinfo, line)){
+    while (std::getline(cpuinfo, line)) {
         if (line.find("model name") != std::string::npos){
             _modele = line.substr(line.find(":") + 2);
             break;
         }
     }
+    std::ifstream cpu1info("/proc/cpuinfo");
+    std::string line2;
+    Heart *tmp;
+    while (std::getline(cpu1info, line2)){
+        if (line2.find("processor") != std::string::npos){
+            tmp = new Heart;
+            tmp->_name = line2.substr(line2.find(":") + 2);
+        }
+        if (line2.find("cpu MHz") != std::string::npos){
+            tmp->_freq = line2.substr(line2.find(":") + 2);
+            list.push_back(tmp);
+        }
+    }
+}
+
+std::vector<Cpu::Heart *> *Cpu::getHeart()
+{
+    return &list;
 }
 
 bool Cpu::getStats()
 {
     std::cout << "MODELE CPU: " << getModele() << std::endl;
+    for (std::size_t i = 0; list.size() > i; i++){
+        std::cout << "NAME: " << list.at(i)->_name << " -> Freq: " << list.at(i)->_freq << std::endl;
+    }
     return true;
 }

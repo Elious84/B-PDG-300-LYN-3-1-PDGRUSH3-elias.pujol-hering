@@ -13,15 +13,26 @@
 
 class Cpu: public Module {
     public:
+        class Heart{
+            public:
+                Heart(){};
+                ~Heart(){};
+
+                std::string _freq;
+                std::string _name;
+        };
         Cpu();
         ~Cpu();
 
         std::string getModele();
         void setModele(std::string modele);
 
+        std::vector<Heart *> *getHeart();
         bool getStats() override;
         void Update();
+
     protected:
+        std::vector<Heart *> list;
         std::string _modele;
 };
 
