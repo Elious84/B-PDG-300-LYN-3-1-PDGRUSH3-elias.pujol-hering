@@ -21,7 +21,7 @@ public:
     void getBatteryBox();
     void drawBox(const std::string &,
     const std::vector<std::string> &);
-    int getBatteryPercentage(const std::string str);
+    int stringToNumber(const std::string str);
     void getRamBox();
     protected : private:
 };

@@ -12,6 +12,7 @@
 #include "../modules/Cpu.hpp"
 #include "../modules/Battery.hpp"
 #include "../modules/Memory.hpp"
+#include "../IModule.hpp"
 #include <cstddef>
 
 Ncurses::Ncurses()
@@ -54,7 +55,7 @@ void Ncurses::drawBox(const std::string &title,
     printw("%s", bottomBorder.c_str());
 }
 
-int Ncurses::getBatteryPercentage(const std::string str)
+int Ncurses::stringToNumber(const std::string str)
 {
     std::string ret;
     size_t j = 0;
@@ -69,25 +70,64 @@ int Ncurses::getBatteryPercentage(const std::string str)
 void Ncurses::getRamBox()
 {
     Memory ram;
+    int ramTotal = this->stringToNumber(ram.getTotSize());
+    int ramFree = this->stringToNumber(ram.getMemFree());
+    int percentage = ((ramTotal - ramFree) * 100) / ramTotal;
 
-    printw("%s\n", ram.getMemFree().c_str());
-    printw("%s\n", ram.getTotSize().c_str());
+    size_t rows, cols;
+    getmaxyx(stdscr, rows, cols);
+    rows += 1;
+
+    attron(COLOR_PAIR(1));
+    printw("\nRaw Info\n");
+    attroff(COLOR_PAIR(1));
+
+
+    printw("[");
+    for (size_t i = 0; i < cols - 6; i++){
+        if (i == (cols - 6) * percentage / 100){
+            printw("%d %%", percentage);
+        }
+        if (i < (cols - 6) * 25 / 100){
+            attron(COLOR_PAIR(1));
+            printw("|");
+            attroff(COLOR_PAIR(1));
+        } else if (i < (cols - 6) * 50 / 100) {
+            attron(COLOR_PAIR(2));
+            printw("|");
+            attroff(COLOR_PAIR(2));
+        } else {
+            attron(COLOR_PAIR(3));
+            printw("|");
+            attroff(COLOR_PAIR(3));
+        }
+    }
+    printw("]\n");
+
+    printw("RAM Usage: ");
+    if (percentage < 25)
+        attron(COLOR_PAIR(3));
+    else if (percentage < 50)
+        attron(COLOR_PAIR(2));
+    else
+        attron(COLOR_PAIR(3));
+    printw("%d", ramTotal - ramFree);
+    attroff(COLOR_PAIR(1));
+    printw(" / %dKB, %dKB free.\n", ramTotal, ramFree);
 }
 
 void Ncurses::getBatteryBox()
 {
     Battery battery;
-    size_t batteryNb = this->getBatteryPercentage(battery.getBattery());
-    battery.Update();
+    size_t batteryNb = this->stringToNumber(battery.getBattery());
 
     init_pair(1, COLOR_RED, COLOR_BLACK);
     init_pair(2, COLOR_YELLOW, COLOR_BLACK);
     init_pair(3, COLOR_GREEN, COLOR_BLACK);
 
     size_t rows, cols;
-    getmaxyx(stdscr, rows, cols); // Get the number of rows and column  
-    // Now you can use rows and cols to get the terminal size
-    printw("Terminal size: %ld rows, %ld cols\n", rows, cols);
+    getmaxyx(stdscr, rows, cols);
+    rows += 1;
 
     attron(COLOR_PAIR(1));
     printw("Battery Info\n");
