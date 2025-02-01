@@ -11,6 +11,7 @@
 #include "../modules/SysInfo.hpp"
 #include "../modules/Cpu.hpp"
 #include "../modules/Battery.hpp"
+#include "../modules/Memory.hpp"
 #include <cstddef>
 
 Ncurses::Ncurses()
@@ -61,6 +62,14 @@ int Ncurses::getBatteryPercentage(const std::string str)
         ret += str.at(j);
     }
     return std::stoi(ret);
+}
+
+void Ncurses::getRamBox()
+{
+    Memory ram;
+
+    printw("%s\n", ram.getMemFree().c_str());
+    printw("%s\n", ram.getTotSize().c_str());
 }
 
 void Ncurses::getBatteryBox()
@@ -146,6 +155,7 @@ void Ncurses::setNcurses()
         clear();
 
         this->getBatteryBox();
+        this->getRamBox();
         refresh();
         std::vector<std::string> System = {"Username: " + user.getUser(), "Hostname: " + user.getHost(), "Op. sys.: " + sys.getSys(), "Kernel: " + sys.getKer()};
         drawBox("System Info", System);
