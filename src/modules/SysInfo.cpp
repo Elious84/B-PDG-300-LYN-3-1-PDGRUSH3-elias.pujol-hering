@@ -17,7 +17,7 @@
 
 #include "SysInfo.hpp"
 
-SysInfo::SysInfo()
+SysInfo::SysInfo(): AModule()
 {
     std::ifstream sysinfo("/etc/os-release");
     std::string line;

@@ -8,10 +8,9 @@
 #ifndef CPU_HPP_
 #define CPU_HPP_
 
-#include "../../Include.hpp"
-#include "../IModule.hpp"
+#include "../AModule.hpp"
 
-class Cpu: public IModule {
+class Cpu : public AModule{
     public:
         class Heart{
             public:
@@ -28,8 +27,8 @@ class Cpu: public IModule {
         void setModele(std::string modele);
 
         std::vector<Heart *> *getHeart();
-        bool getStats() override;
-        void Update() override;
+        bool getStats();
+        void Update();
 
     protected:
         std::vector<Heart *> list;

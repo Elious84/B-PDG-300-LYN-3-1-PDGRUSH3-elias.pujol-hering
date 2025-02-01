@@ -7,7 +7,7 @@
 
 #include "Memory.hpp"
 
-Memory::Memory()
+Memory::Memory(): AModule()
 {
     std::ifstream meminfo("/proc/meminfo");
     std::string key;

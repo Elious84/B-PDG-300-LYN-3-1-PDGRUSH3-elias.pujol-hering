@@ -17,7 +17,7 @@
 
 #include "Battery.hpp"
 
-Battery::Battery()
+Battery::Battery(): AModule()
 {
     std::ifstream batteryinfo("/sys/class/power_supply/BAT0/capacity");
     std::string line;

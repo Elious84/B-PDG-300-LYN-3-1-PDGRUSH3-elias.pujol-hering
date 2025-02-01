@@ -6,6 +6,7 @@
 ##
 
 SRC = ./src/Main.cpp\
+	./src/AModule.cpp\
 	./src/modules/Cpu.cpp\
 	./src/modules/Memory.cpp\
 	./src/modules/User.cpp\
@@ -20,11 +21,11 @@ OBJ = $(SRC:.cpp=.o)
 
 NAME = MyGKrellm
 
-FLAGS = -std=c++20 -Wall -Wextra -Werror
+FLAGS = -std=c++20 -Wall -Wextra -Werror -lncurses -lsfml-graphics -lsfml-window -lsfml-system -g3
 
 all: $(NAME)
 $(NAME):
-	g++ $(FLAGS) -o $(NAME) $(SRC) -lncurses -lsfml-graphics -lsfml-window -lsfml-system
+	g++ $(FLAGS) -o $(NAME) $(SRC)
 
 clean: $(shell rm -f $(OBJ))
 

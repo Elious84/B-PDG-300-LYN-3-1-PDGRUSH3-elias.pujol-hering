@@ -17,7 +17,7 @@
 
 #include "Net.hpp"
 
-Net::Net(): list()
+Net::Net(): AModule(), list()
 {
     std::ifstream ipinfo("/etc/hosts");
     std::string line;

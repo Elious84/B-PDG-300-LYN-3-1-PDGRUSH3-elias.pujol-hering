@@ -12,13 +12,9 @@
 
 class IModule {
     public:
-        ~IModule() = default;
+        virtual ~IModule() = default;
 
-        virtual bool getStats() = 0;
         virtual void Update() = 0;
-
-    protected:
-    private:
 };
 
 #endif /* !MODULE_HPP_ */

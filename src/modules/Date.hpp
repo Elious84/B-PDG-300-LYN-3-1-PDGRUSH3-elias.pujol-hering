@@ -18,11 +18,9 @@
 #ifndef INCLUDED_DATE_HPP
     #define INCLUDED_DATE_HPP
 
-#include "../../Include.hpp"
-#include "../IModule.hpp"
+#include "../AModule.hpp"
 
-class Date: public IModule
-{
+class Date : public AModule{
     public:
         Date();
         ~Date(){};
@@ -33,8 +31,8 @@ class Date: public IModule
         void setDate(std::string date);
         void setTime(std::string time);
 
-        bool getStats() override;
-        void Update() override;
+        bool getStats();
+        void Update();
     protected:
         std::string _date;
         std::string _time;

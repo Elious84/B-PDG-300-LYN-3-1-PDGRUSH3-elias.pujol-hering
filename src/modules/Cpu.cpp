@@ -7,7 +7,7 @@
 
 #include "Cpu.hpp"
 
-Cpu::Cpu(): list()
+Cpu::Cpu(): AModule(), list()
 {
     std::ifstream cpuinfo("/proc/cpuinfo");
     std::string line;

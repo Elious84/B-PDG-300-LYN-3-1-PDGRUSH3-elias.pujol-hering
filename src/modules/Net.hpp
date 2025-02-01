@@ -18,11 +18,9 @@
 #ifndef INCLUDED_NET_HPP
     #define INCLUDED_NET_HPP
 
-#include "../../Include.hpp"
-#include "../IModule.hpp"
+#include "../AModule.hpp"
 
-class Net: public IModule
-{
+class Net : public AModule{
     public:
         class Proto{
             public:
@@ -47,9 +45,9 @@ class Net: public IModule
 
         std::vector<Proto *> *getProto();
 
-        void Update() override;
+        void Update();
 
-        bool getStats() override;
+        bool getStats();
 
         static std::string get_nbr(std::string str);
     protected:

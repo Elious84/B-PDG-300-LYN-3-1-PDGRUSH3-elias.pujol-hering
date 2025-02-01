@@ -5,13 +5,26 @@
 ** Main
 */
 
-#include "IModule.hpp"
+#include "./modules/Battery.hpp"
+#include "./modules/Cpu.hpp"
+#include "./modules/Date.hpp"
+#include "./modules/Memory.hpp"
+#include "./modules/Net.hpp"
+#include "./modules/SysInfo.hpp"
+#include "./modules/User.hpp"
+
 
 int main()
 {
-    IModule *imodule;
+    AModule *module = new AModule;
 
-    imodule->Update();
+    module->add(new Battery);
+    module->add(new Cpu);
+    module->add(new Date);
+    module->add(new Memory);
+    module->add(new Net);
+    module->add(new SysInfo);
+    module->add(new User);
     std::string str;
 
     while (true){

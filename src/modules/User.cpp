@@ -19,7 +19,7 @@
 
 #include "User.hpp"
 
-User::User(): _username(getenv("USER"))
+User::User(): AModule(), _username(getenv("USER"))
 {
     char hostname[256];
     gethostname(hostname, sizeof(hostname));

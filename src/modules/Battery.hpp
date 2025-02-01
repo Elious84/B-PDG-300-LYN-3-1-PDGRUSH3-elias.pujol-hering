@@ -19,20 +19,18 @@
 #ifndef INCLUDED_BATTERY_HPP
     #define INCLUDED_BATTERY_HPP
 
-#include "../../Include.hpp"
-#include "../IModule.hpp"
+#include "../AModule.hpp"
 
-class Battery: public IModule
-{
+class Battery : public AModule{
     public:
         Battery();
-        ~Battery() = default;
+        ~Battery(){};
 
         std::string getBattery();
         void setBattery(std::string battery);
 
-        bool getStats() override;
-        void Update() override;
+        bool getStats();
+        void Update();
     protected:
         std::string _battery;
 

@@ -8,10 +8,9 @@
 #ifndef MEMORY_HPP_
 #define MEMORY_HPP_
 
-#include "../../Include.hpp"
-#include "../IModule.hpp"
+#include "../AModule.hpp"
 
-class Memory: public IModule {
+class Memory : public AModule{
     public:
         Memory();
         ~Memory();
@@ -22,8 +21,8 @@ class Memory: public IModule {
         std::string getMemFree();
         void setMemFree(std::string mem_free);
 
-        bool getStats() override;
-        void Update() override;
+        bool getStats();
+        void Update();
     protected:
         std::string _tot_size;
         std::string _mem_free;

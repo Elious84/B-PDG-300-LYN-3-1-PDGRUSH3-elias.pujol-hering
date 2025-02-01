@@ -18,10 +18,9 @@
 #ifndef INCLUDED_USER_HPP
     #define INCLUDED_USER_HPP
 
-#include "../../Include.hpp"
-#include "../IModule.hpp"
+#include "../AModule.hpp"
 
-class User: public IModule{
+class User : public AModule{
     public:
         User();
         ~User(){};
@@ -32,14 +31,13 @@ class User: public IModule{
         void setUser(std::string user);
         void setHost(std::string host);
 
-        void Update() override;
+        void Update();
 
-        bool getStats() override;
+        bool getStats();
 
     protected:
         std::string _username;
         std::string _hostname;
-
 };
 
 #endif

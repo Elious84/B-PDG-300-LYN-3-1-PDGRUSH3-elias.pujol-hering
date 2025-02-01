@@ -17,7 +17,7 @@
 
 #include "Date.hpp"
 
-Date::Date()
+Date::Date(): AModule()
 {
     std::istringstream input_stream("");
     std::ostringstream output_stream;

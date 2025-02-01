@@ -20,22 +20,21 @@
 #ifndef INCLUDED_SYSINFO_HPP
     #define INCLUDED_SYSINFO_HPP
 
-#include "../../Include.hpp"
-#include "../IModule.hpp"
+#include "../AModule.hpp"
 
-class SysInfo: public IModule{
+class SysInfo : public AModule{
     public:
         SysInfo();
         ~SysInfo(){};
 
         std::string getSys();
         std::string getKer();
-        void Update() override;
+        void Update();
 
         void setSys(std::string sys);
         void setKer(std::string ker);
 
-        bool getStats() override;
+        bool getStats();
 
     protected:
         std::string _sys_name;
