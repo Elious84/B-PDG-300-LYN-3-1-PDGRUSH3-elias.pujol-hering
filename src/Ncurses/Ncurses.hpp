@@ -23,5 +23,6 @@ public:
     const std::vector<std::string> &);
     int stringToNumber(const std::string str);
     void getRamBox();
+    void getNetworkBox();
     protected : private:
 };

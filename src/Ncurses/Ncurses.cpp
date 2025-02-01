@@ -13,6 +13,7 @@
 #include "../modules/Battery.hpp"
 #include "../modules/Memory.hpp"
 #include "../IModule.hpp"
+#include "../modules/Net.hpp"
 #include <cstddef>
 
 Ncurses::Ncurses()
@@ -174,7 +175,6 @@ void Ncurses::getBatteryBox()
     attroff(COLOR_PAIR(1));
     printw(" %s+\n", std::string(boxWidth - title.length() - 2, '-').c_str());
 
-
     std::string emptyLine = "| " + std::string(boxWidth - 1, ' ') + " |\n";
     printw("%s", emptyLine.c_str());
 
@@ -224,6 +224,25 @@ void Ncurses::getCpuBox()
     printw("\nTotal : %ld Core -> %d Hertz\n", cpu.getHeart()->size(), totalHertz);
 }
 
+void Ncurses::getNetworkBox()
+{
+    Net network;
+
+    attron(COLOR_PAIR(1));
+    printw("\nNetwork Info\n");
+    attroff(COLOR_PAIR(1));
+
+    printw("IP Adress: %s\n\n", network.getIp().c_str());
+    //network.getProto()->size()
+    for (std::size_t i = 0; i < 2; i++){
+        printw("\t%s:\n", network.getProto()->at(i)->_name.c_str());
+        printw("\t\tReceive: %sb, %s packet(s),\n", network.getProto()->at(i)->_r_byte.c_str(), network.getProto()->at(i)->_r_packets.c_str());
+        printw("\t\t\t%s error(s), %s drop(s).\n", network.getProto()->at(i)->_r_err.c_str(), network.getProto()->at(i)->_r_drop.c_str());
+        printw("\t\tTransmit: %sb, %s packet(s),\n", network.getProto()->at(i)->_t_byte.c_str(), network.getProto()->at(i)->_t_packets.c_str());
+        printw("\t\t\t%s error(s), %s drop(s).\n\n", network.getProto()->at(i)->_t_err.c_str(), network.getProto()->at(i)->_t_drop.c_str());
+    }
+}
+
 size_t Ncurses::getBoxSize()
 {
     User user;
@@ -245,6 +264,11 @@ void Ncurses::setNcurses()
 {
     User user;
     SysInfo sys;
+    bool printBattery = true;
+    bool printRam = true;
+    bool printCpu = true;
+    bool printNetwork = true;
+    bool printUser = true;
 
     initscr();
     nodelay(stdscr, TRUE);
@@ -257,15 +281,41 @@ void Ncurses::setNcurses()
     while (true){
         clear();
 
-        this->getBatteryBox();
-        this->getRamBox();
-        this->getCpuBox();
-
-        std::vector<std::string> System = {"Username: " + user.getUser(), "Hostname: " + user.getHost(), "Op. sys.: " + sys.getSys(), "Kernel: " + sys.getKer()};
-        drawBox("System Info", System);
-        printw("1 - Go to SFML\n");
-        if (getch() == '1')
-            break;;
+        if (printBattery == true)
+            this->getBatteryBox();
+        if (printRam == true)
+            this->getRamBox();
+        if (printCpu == true)
+            this->getCpuBox();
+        if (printNetwork == true)
+            this->getNetworkBox();
+        if (printUser == true){
+            std::vector<std::string> System = {"Username: " + user.getUser(), "Hostname: " + user.getHost(), "Op. sys.: " + sys.getSys(), "Kernel: " + sys.getKer()};
+            drawBox("System Info", System);
+        }
+        printw("6 - Go to SFML\n");
+        int ch = getch();
+        switch (ch) {
+            case '1':
+                printBattery = !printBattery;
+                break;
+            case '2':
+                printRam = !printRam;
+                break;
+            case '3':
+                printCpu = !printCpu;
+                break;
+            case '4':
+                printNetwork = !printNetwork;
+                break;
+            case '5':
+                printUser = !printUser;
+                break;
+            case '6':
+                return;
+            default:
+                break;
+        }
         usleep(1000000);
     }
     endwin();
