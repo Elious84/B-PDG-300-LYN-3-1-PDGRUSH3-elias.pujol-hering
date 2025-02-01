@@ -12,6 +12,7 @@
 #include "./modules/User.hpp"
 #include "./modules/Net.hpp"
 #include "./Ncurses/Ncurses.hpp"
+#include "./sfml/Sfml.hpp"
 
 int main()
 {
@@ -24,15 +25,17 @@ int main()
     Ncurses ncurse;
     Net net;
 
-    std::cout << "Choose a display option :" << std::endl << "1 - nCurses" << std::endl << "2 - SFML" << std::endl;
+    std::cout << "Choose a display option :" << std::endl << "1 - nCurses" << std::endl << "2 - SFML" << std::endl << "-> \0";
     std::getline(std::cin, str);
     if (str == "1") {
         // open ncurses
+        std::cout << "OPENING NCURSES :" << std::endl;
         ncurse.setNcurses();
-        std::cout << "SHOULD OPEN NCURSES" << std::endl;
     }
     if (str == "2") {
-        std::cout << "SHOULD OPEN SFML" << std::endl;
+        // open sfml
+        std::cout << "OPENING SFML :" << std::endl;
+        Sfml sfml;
     }
     if (str == "cpu") {
         cpu.getStats();
