@@ -1,0 +1,25 @@
+##
+## EPITECH PROJECT, 2025
+## B-PDG-300-LYN-3-1-PDGD06-eloi.tisserand
+## File description:
+## Makefile
+##
+
+SRC = *.cpp
+
+OBJ = $(SRC:.cpp=.o)
+
+NAME = MyGKrellm
+
+FLAGS = -std=c++20 -Wall -Wextra -Werror
+
+all: $(NAME)
+$(NAME):
+	g++ $(FLAGS) -o $(NAME) $(SRC)
+
+clean: $(shell rm -f $(OBJ))
+
+fclean: clean
+	rm -f $(NAME)
+
+re: fclean all
