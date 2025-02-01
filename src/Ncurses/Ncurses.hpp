@@ -8,16 +8,18 @@
 #pragma once
 #include "../../Include.hpp"
 #include <ncurses.h>
+#include <vector>
 
 class Ncurses {
-    public:
-        Ncurses();
-        ~Ncurses();
-        void setNcurses();
-        size_t getBoxSize();
-        void printBox(int, std::string, int);
-        void getCpuBox();
-        void getBatteryBox();
-    protected:
-    private:
+public:
+    Ncurses();
+    ~Ncurses();
+    void setNcurses();
+    size_t getBoxSize();
+    void printBox(int, std::string, int);
+    void getCpuBox();
+    void getBatteryBox();
+    void drawBox(const std::string &,
+    const std::vector<std::string> &);
+    protected : private:
 };
