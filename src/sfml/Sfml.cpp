@@ -49,22 +49,24 @@ void Sfml::drawRam()
     textRam.setPosition(modules[1].shape.getPosition().x + 180, modules[1].shape.getPosition().y + 75);
     textRam.setString(std::to_string(percentage) + "%");
     window.draw(textRam);
+    printf("drawning ram ...");
 }
 
 void Sfml::drawBattery()
 {
     Battery battery;
     size_t batteryNb = stringToNumber(battery.getBattery());
+    printf("%ld\n", batteryNb);
 
     sf::RectangleShape back;
     back.setSize(sf::Vector2f(380, 50));
-    back.setPosition(modules[0].shape.getPosition().x + 10, modules[1].shape.getPosition().y + 60);
+    back.setPosition(modules[0].shape.getPosition().x + 10, modules[0].shape.getPosition().y + 60);
     back.setFillColor(sf::Color::White);
     window.draw(back);
 
     sf::RectangleShape front;
     front.setSize(sf::Vector2f((380 / 100 * batteryNb), 50));
-    front.setPosition(modules[0].shape.getPosition().x + 10, modules[1].shape.getPosition().y + 60);
+    front.setPosition(modules[0].shape.getPosition().x + 10, modules[0].shape.getPosition().y + 60);
     front.setFillColor(sf::Color::Green);
     window.draw(front);
 
@@ -72,7 +74,7 @@ void Sfml::drawBattery()
     text.setFillColor(sf::Color::Black);
     text.setFont(font);
     text.setCharacterSize(13);
-    text.setPosition(modules[0].shape.getPosition().x + 180, modules[1].shape.getPosition().y + 75);
+    text.setPosition(modules[0].shape.getPosition().x + 180, modules[0].shape.getPosition().y + 75);
     text.setString(std::to_string(batteryNb) + "%");
     window.draw(text);
 }
@@ -97,7 +99,7 @@ void Module::updateTextPosition()
 
 /////////////////////// SFML ///////////////////////
 
-Sfml::Sfml(): window(sf::VideoMode(400, 900), "Swap Test") {
+Sfml::Sfml(): window(sf::VideoMode(400, 900), "MyGKrellm") {
     if (!font.loadFromFile("JetBrainsNF.ttf")) {
         throw std::runtime_error("Failed to load font");
     }
