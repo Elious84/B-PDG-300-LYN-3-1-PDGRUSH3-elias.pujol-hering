@@ -208,6 +208,60 @@ void Ncurses::getBatteryBox()
 }
 
 
+void Ncurses::getCpuBox()
+{
+    Cpu cpu;
+    int totalHertz = 0;
+
+    attron(COLOR_PAIR(1));
+    std::string title = "CPU Info";
+    attroff(COLOR_PAIR(1));
+
+    size_t rows, cols;
+    getmaxyx(stdscr, rows, cols);
+    rows += 1;
+    getmaxyx(stdscr, rows, cols);
+    int boxWidth = cols - 4;
+    if (boxWidth < static_cast<int>(title.length()) + 6) {
+        boxWidth = static_cast<int>(title.length()) + 6;
+    }
+
+    start_color();
+    init_pair(1, COLOR_RED, COLOR_BLACK);
+    printw("+--");
+    attron(COLOR_PAIR(1));
+    printw("%s", title.c_str());
+    attroff(COLOR_PAIR(1));
+    printw(" %s+\n", std::string(boxWidth - title.length() - 2, '-').c_str());
+
+    std::string emptyLine = "| " + std::string(boxWidth - 1, ' ') + " |\n";
+    printw("%s", emptyLine.c_str());
+    int result_3 = cpu.getModele().length();
+    std::string emptyLine_2 = "" + std::string(boxWidth - result_3 - 12, ' ') + " |\n";
+    printw("| CPU MODEL: %s%s", cpu.getModele().c_str(), emptyLine_2.c_str());
+    printw("%s", emptyLine.c_str());
+    for (std::size_t i = 0; i < cpu.getHeart()->size(); i++){
+        int nb = this->stringToNumber(cpu.getHeart()->at(i)->_freq);
+        int result = std::to_string(nb).length();
+        std::string size_p = cpu.getHeart()->at(i)->_name.c_str();
+        int result_2 = size_p.length();
+        std::string emptyLine_3 = "" + std::string(boxWidth - 15 - result - result_2, ' ') + " |\n";
+        printw("| Core %s : %d Hertz%s", cpu.getHeart()->at(i)->_name.c_str(), this->stringToNumber(cpu.getHeart()->at(i)->_freq), emptyLine_3.c_str());
+        totalHertz += this->stringToNumber(cpu.getHeart()->at(i)->_freq);
+    }
+    int nb = cpu.getHeart()->size();
+    int result = std::to_string(nb).length();
+    int result_2 = std::to_string(totalHertz).length();
+    printw("%s", emptyLine.c_str());
+    std::string emptyLine_4 = "" + std::string(boxWidth - 24 - result - result_2, ' ') + " |\n";
+    printw("| Total : %ld Core -> %d Hertz%s", cpu.getHeart()->size(), totalHertz, emptyLine_4.c_str());
+    printw("%s", emptyLine.c_str());
+    std::string bottomBorder = "+" + std::string(boxWidth + 1, '-') + "+\n";
+    printw("%s", bottomBorder.c_str());
+}
+
+
+
 void Ncurses::getNetworkBox()
 {
     Net network;
