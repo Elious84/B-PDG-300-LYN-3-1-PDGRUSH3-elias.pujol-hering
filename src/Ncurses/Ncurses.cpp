@@ -298,34 +298,6 @@ void Ncurses::getNetworkBox(Net network)
     printw("| IP Address: %s%s", network.getIp().c_str(), emptyLine_p.c_str());
 
     // Vérifiez que le container network.getProto() a des éléments avant de les utiliser
-    auto protoSize = network.getProto()->size();
-    for (std::size_t i = 0; i < protoSize; i++) {
-        auto proto = network.getProto()->at(i);
-        if (proto == nullptr) continue;  // Sécurisez l'accès aux éléments
-
-        int result_name = proto->_r_byte.length();
-        int result_at_byte = proto->_r_byte.length();
-        int result_at_err = proto->_r_err.length();
-        int result_at_pack = proto->_r_packets.length();
-        int result_at_drop = proto->_r_drop.length();
-
-        // Assurez-vous que la taille calculée est toujours positive
-        std::string emptyLine = std::string(std::max(result_name + 159, 0), ' ') + " |\n";
-        std::string emptyLine_2 = std::string(std::max((result_at_byte - result_at_pack) + 128, 0), ' ') + " |\n";
-        std::string emptyLine_2_t = std::string(std::max((result_at_byte - result_at_pack) + 127, 0), ' ') + " |\n";
-        std::string emptyLine_3 = std::string(std::max((result_at_err - result_at_drop) + 123, 0), ' ') + " |\n";
-        std::string emptyLine_3_e = std::string(std::max((result_at_err - result_at_drop) + 123 , 0), ' ') + " |\n";
-
-        printw("|\t%s:%s", proto->_name.c_str(), emptyLine.c_str());
-        printw("|\t\tReceive: %sb, %s packet(s),%s", proto->_r_byte.c_str(),
-                proto->_r_packets.c_str(), emptyLine_2.c_str());
-        printw("|\t\t\t%s error(s), %s drop(s).%s", proto->_r_err.c_str(),
-                proto->_r_drop.c_str(), emptyLine_3.c_str());
-        printw("|\t\tTransmit: %sb, %s packet(s),%s", proto->_t_byte.c_str(),
-                proto->_t_packets.c_str(), emptyLine_2_t.c_str());
-        printw("|\t\t\t%s error(s), %s drop(s).%s", proto->_t_err.c_str(),
-                proto->_t_drop.c_str(), emptyLine_3_e.c_str());
-    }
 
     std::string bottomBorder = "+" + std::string(boxWidth + 1, '-') + "+\n";
     printw("%s", bottomBorder.c_str());

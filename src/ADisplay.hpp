@@ -30,6 +30,7 @@ class ADisplay: public IDisplay
         virtual void setDisp(Motor type) override;
         virtual void Disp(std::vector<IModule *>mod) override;
         virtual void setNcurses(std::vector<IModule *>mod) override;
+        virtual void run(std::vector<IModule *>mod) override;
     private:
         IDisplay *disp;
         Motor _type;

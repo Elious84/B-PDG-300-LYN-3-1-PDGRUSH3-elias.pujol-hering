@@ -32,6 +32,7 @@ class IDisplay
         virtual void setDisp(Motor type) = 0;
         virtual void Disp(std::vector<IModule *>mod) = 0;
         virtual void setNcurses(std::vector<IModule *>mod) = 0;
+        virtual void run(std::vector<IModule *>mod) = 0;
 
 };
 

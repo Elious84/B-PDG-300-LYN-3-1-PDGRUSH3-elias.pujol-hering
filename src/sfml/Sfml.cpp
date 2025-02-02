@@ -23,9 +23,8 @@ int stringToNumber(const std::string str)
         return 0;
 }
 
-void Sfml::drawRam()
+void Sfml::drawRam(Memory *ram)
 {
-    Memory *ram = new Memory;
     int ramTotal = stringToNumber(ram->getTotSize());
     int ramFree = stringToNumber(ram->getMemFree());
     int percentage = ((ramTotal - ramFree) * 100) / ramTotal;
@@ -49,12 +48,10 @@ void Sfml::drawRam()
     textRam.setPosition(modules[1].shape.getPosition().x + 180, modules[1].shape.getPosition().y + 75);
     textRam.setString(std::to_string(percentage) + "%");
     window.draw(textRam);
-    printf("drawning ram ...");
 }
 
-void Sfml::drawBattery()
+void Sfml::drawBattery(Battery battery)
 {
-    Battery battery;
     size_t batteryNb = stringToNumber(battery.getBattery());
     printf("%ld\n", batteryNb);
 
@@ -99,7 +96,7 @@ void Module::updateTextPosition()
 
 /////////////////////// SFML ///////////////////////
 
-Sfml::Sfml(): window(sf::VideoMode(400, 900), "MyGKrellm") {
+Sfml::Sfml(): window(sf::VideoMode(400, 900), "MyGKrellm"){
     if (!font.loadFromFile("JetBrainsNF.ttf")) {
         throw std::runtime_error("Failed to load font");
     }
@@ -115,18 +112,42 @@ void Sfml::createModules() {
     modules.emplace_back(window.getSize().x, moduleHeight, 4 * (moduleHeight + 30), 4, "System Info" , colors[4 % colors.size()],font);
 }
 
-void Sfml::run() {
+void Sfml::run(std::vector<IModule *>mod) {
+    User *user;
+    SysInfo *sys;
+    Battery *bat;
+    Cpu *cpu;
+    //Date *date;
+    Memory *mem;
+    Net *net;
+
+    for (std::size_t i = 0; i < mod.size(); i++){
+        if (dynamic_cast<User *>(mod.at(i)) != 0)
+            user = (User *)(mod.at(i));
+        if (dynamic_cast<SysInfo *>(mod.at(i)) != 0)
+            sys = (SysInfo *)(mod.at(i));
+        if (dynamic_cast<Battery *>(mod.at(i)) != 0)
+            bat = (Battery *)(mod.at(i));
+        if (dynamic_cast<Cpu *>(mod.at(i)) != 0)
+            cpu = (Cpu *)(mod.at(i));
+        //if (dynamic_cast<Date *>(mod.at(i)) != 0)
+        //    date = (Date *)mod.at(i);
+        if (dynamic_cast<Memory *>(mod.at(i)) != 0)
+            mem = (Memory *)(mod.at(i));
+        if (dynamic_cast<Net *>(mod.at(i)) != 0)
+            net = (Net *)(mod.at(i));
+    }
     while (window.isOpen()) {
         handleEvents();
         window.clear();
         for (const auto& module : modules) {
             window.draw(module.shape);
             window.draw(module.text);
-            updateSystemeInfoModule();
-            updateCpuModule();
-            drawRam();
-            drawBattery();
-            getNetworkBox();
+            updateSystemeInfoModule(*user, *sys);
+            updateCpuModule(*cpu);
+            drawRam(mem);
+            drawBattery(*bat);
+            getNetworkBox(*net);
         }
         window.display();
     }
@@ -197,10 +218,9 @@ void Sfml::onMouseReleased() {
     isDragging = false;
 }
 
-void Sfml::updateCpuModule() {
+void Sfml::updateCpuModule(Cpu cpu) {
     if (modules.size() <= 2) return; // Vérifie que le module CPU existe
 
-    Cpu cpu;
     int totalHertz = 0;
     for (const auto& heart : *cpu.getHeart()) {
         totalHertz += std::stoi(heart->_freq);
@@ -216,11 +236,8 @@ void Sfml::updateCpuModule() {
     modules[2].updateTextPosition();
 }
 
-void Sfml::updateSystemeInfoModule() {
+void Sfml::updateSystemeInfoModule(User user, SysInfo sys) {
     if (modules.size() <= 4) return; // Vérifie que le module "System Info" existe
-
-    User user;
-    SysInfo sys;
 
     std::string output1 = "System Info:\n";
     output1 += "Username: " + user.getUser() + "\n";
@@ -233,9 +250,7 @@ void Sfml::updateSystemeInfoModule() {
     modules[4].updateTextPosition();
 }
 
-void Sfml::getNetworkBox() {
-    Net network;
-    Cpu cpu;
+void Sfml::getNetworkBox(Net network) {
     std::string title = "Network Info:\n\n";
 
     std::string output = title;

@@ -17,6 +17,7 @@
 #include "../modules/Memory.hpp"
 #include "../modules/Date.hpp"
 #include "../modules/Net.hpp"
+#include "../ADisplay.hpp"
 #include <SFML/Graphics.hpp>
 #include <vector>
 #include <optional>
@@ -38,23 +39,27 @@ class Module {
         sf::Vector2f originalPosition;
 };
 
-class Sfml {
+//class SfmlCall: public ADisplay{
+//    public
+//}
+
+class Sfml: public ADisplay{
     public:
         Sfml();
         ~Sfml() = default;
 
         void createModules();
-        void run();
+        void run(std::vector<IModule *>mod);
         void handleEvents();
         void onMousePressed(int x, int y);
         void onMouseDragged(int y);
         void onMouseReleased();
 
-        void getNetworkBox();
-        void updateSystemeInfoModule();
-        void updateCpuModule();
-        void drawRam();
-        void drawBattery();
+        void getNetworkBox(Net network);
+        void updateSystemeInfoModule(User user, SysInfo sys);
+        void updateCpuModule(Cpu cpu);
+        void drawRam(Memory *ram);
+        void drawBattery(Battery battery);
 
     private:
         sf::RenderWindow window;

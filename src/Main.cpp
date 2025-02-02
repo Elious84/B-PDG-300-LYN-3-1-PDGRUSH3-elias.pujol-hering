@@ -33,36 +33,14 @@ int main()
         std::cout << "Choose a display option :" << std::endl << "1 - nCurses" << std::endl << "2 - SFML" << std::endl << "-> \0";
         std::getline(std::cin, str);
         if (str == "1"){
-            std::cout << "OPENING NCURSES :" << std::endl;
             disp->setDisp(IDisplay::Motor::NCURSE);
         }
         if (str == "2"){
-            // open sfml
-            Sfml sfml;
-            std::cout << "OPENING SFML :" << std::endl;
-            sfml.run();
+            disp->setDisp(IDisplay::Motor::SFML);
         }
         if (str == "exit"){
             break;
         }
         disp->Disp(*module->getMod());
     }
-    //if (str == "cpu") {
-    //    cpu.getStats();
-    //}
-    //if (str == "date") {
-    //    date.getStats();
-    //}
-    //if (str == "mem") {
-    //    mem.getStats();
-    //}
-    //if (str == "sys") {
-    //    sys.getStats();
-    //}
-    //if (str == "usr") {
-    //    usr.getStats();
-    //}
-    //if (str == "net") {
-    //    net.getStats();
-    //}
 }
