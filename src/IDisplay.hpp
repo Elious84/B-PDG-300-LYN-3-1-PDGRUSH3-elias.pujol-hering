@@ -18,7 +18,7 @@
 #ifndef INCLUDED_IDISPLAY_HPP
     #define INCLUDED_IDISPLAY_HPP
 
-#include <iostream>
+#include "./IModule.hpp"
 
 class IDisplay
 {
@@ -29,7 +29,10 @@ class IDisplay
             NCURSE
         };
         virtual ~IDisplay() = default;
-        virtual void Disp(Motor type) = 0;
+        virtual void setDisp(Motor type) = 0;
+        virtual void Disp(std::vector<IModule *>mod) = 0;
+        virtual void setNcurses(std::vector<IModule *>mod) = 0;
+
 };
 
 #endif

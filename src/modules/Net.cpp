@@ -97,6 +97,13 @@ bool Net::getStats()
 
 void Net::Update()
 {
+    Proto *tmplist;
+    std::size_t z = list.size();
+    for (std::size_t i = 0; z > i; i++){
+        tmplist = list.at(0);
+        list.erase(list.begin());
+        delete tmplist;
+    }
     std::ifstream ipinfo("/etc/hosts");
     std::string line;
     _ip.assign("");

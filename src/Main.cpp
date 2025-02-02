@@ -13,10 +13,12 @@
 #include "./modules/SysInfo.hpp"
 #include "./modules/User.hpp"
 #include "./sfml/Sfml.hpp"
+#include "./ADisplay.hpp"
 
 int main()
 {
     AModule *module = new AModule;
+    ADisplay *disp = new ADisplay;
 
     module->add(new Battery);
     module->add(new Cpu);
@@ -26,24 +28,23 @@ int main()
     module->add(new SysInfo);
     module->add(new User);
     std::string str;
-    Sfml sfml;
 
     while (true){
         std::cout << "Choose a display option :" << std::endl << "1 - nCurses" << std::endl << "2 - SFML" << std::endl << "-> \0";
         std::getline(std::cin, str);
-        if (str == "1") {
-            // open ncurses
+        if (str == "1"){
             std::cout << "OPENING NCURSES :" << std::endl;
-            //ncurse.setNcurses();
+            disp->setDisp(IDisplay::Motor::NCURSE);
         }
-        if (str == "2") {
+        if (str == "2"){
             // open sfml
             std::cout << "OPENING SFML :" << std::endl;
-            sfml.run();
+            //sfml.run();
         }
-        if (str == "exit") {
+        if (str == "exit"){
             break;
         }
+        disp->Disp(*module->getMod());
     }
     //if (str == "cpu") {
     //    cpu.getStats();

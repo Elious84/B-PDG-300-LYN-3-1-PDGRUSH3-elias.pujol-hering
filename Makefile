@@ -7,6 +7,7 @@
 
 SRC = ./src/Main.cpp\
 	./src/AModule.cpp\
+	./src/ADisplay.cpp\
 	./src/modules/Cpu.cpp\
 	./src/modules/Memory.cpp\
 	./src/modules/User.cpp\

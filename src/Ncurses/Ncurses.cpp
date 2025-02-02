@@ -12,13 +12,14 @@
 #include "../modules/Cpu.hpp"
 #include "../modules/Battery.hpp"
 #include "../modules/Memory.hpp"
+#include "../modules/Date.hpp"
 #include "../IModule.hpp"
 #include "../modules/Net.hpp"
 #include <cstddef>
 #include <string>
 #include <vector>
 
-Ncurses::Ncurses()
+Ncurses::Ncurses(): ADisplay()
 {
 }
 
@@ -65,15 +66,21 @@ int Ncurses::stringToNumber(const std::string str)
     for (; j < str.length() && isdigit(str.at(j)); j++) {
         ret += str.at(j);
     }
-    return std::stoi(ret);
+    if (!ret.empty())
+        return std::stoi(ret);
+    else
+        return 0;
 }
 
-void Ncurses::getRamBox()
+void Ncurses::getRamBox(Memory ram)
 {
-    Memory ram;
     int ramTotal = this->stringToNumber(ram.getTotSize());
     int ramFree = this->stringToNumber(ram.getMemFree());
-    int percentage = ((ramTotal - ramFree) * 100) / ramTotal;
+    int percentage;
+    if (ramTotal != 0)
+        percentage = ((ramTotal - ramFree) * 100) / ramTotal;
+    else
+        percentage = 0;
 
     size_t rows, cols;
     getmaxyx(stdscr, rows, cols);
@@ -144,9 +151,8 @@ void Ncurses::getRamBox()
     printw("%s", bottomBorder.c_str());
 }
 
-void Ncurses::getBatteryBox()
+void Ncurses::getBatteryBox(Battery battery)
 {
-    Battery battery;
     size_t batteryNb = this->stringToNumber(battery.getBattery());
 
     init_pair(1, COLOR_RED, COLOR_BLACK);
@@ -208,9 +214,8 @@ void Ncurses::getBatteryBox()
 }
 
 
-void Ncurses::getCpuBox()
+void Ncurses::getCpuBox(Cpu cpu)
 {
-    Cpu cpu;
     int totalHertz = 0;
 
     attron(COLOR_PAIR(1));
@@ -262,11 +267,8 @@ void Ncurses::getCpuBox()
 
 
 
-void Ncurses::getNetworkBox()
+void Ncurses::getNetworkBox(Net network)
 {
-    Net network;
-    Cpu cpu;
-
     attron(COLOR_PAIR(1));
     std::string title = "Network Inf";
     attroff(COLOR_PAIR(1));
@@ -340,10 +342,33 @@ size_t Ncurses::getBoxSize()
     return size;
 }
 
-void Ncurses::setNcurses()
+void Ncurses::setNcurses(std::vector<IModule *>mod)
 {
-    User user;
-    SysInfo sys;
+    User *user;
+    SysInfo *sys;
+    Battery *bat;
+    Cpu *cpu;
+    //Date *date;
+    Memory *mem;
+    Net *net;
+
+    for (std::size_t i = 0; i < mod.size(); i++){
+        if (dynamic_cast<User *>(mod.at(i)) != 0)
+            user = (User *)(mod.at(i));
+        if (dynamic_cast<SysInfo *>(mod.at(i)) != 0)
+            sys = (SysInfo *)(mod.at(i));
+        if (dynamic_cast<Battery *>(mod.at(i)) != 0)
+            bat = (Battery *)(mod.at(i));
+        if (dynamic_cast<Cpu *>(mod.at(i)) != 0)
+            cpu = (Cpu *)(mod.at(i));
+        //if (dynamic_cast<Date *>(mod.at(i)) != 0)
+        //    date = (Date *)mod.at(i);
+        if (dynamic_cast<Memory *>(mod.at(i)) != 0)
+            mem = (Memory *)(mod.at(i));
+        if (dynamic_cast<Net *>(mod.at(i)) != 0)
+            net = (Net *)(mod.at(i));
+    }
+
     bool printBattery = true;
     bool printRam = true;
     bool printCpu = true;
@@ -362,16 +387,23 @@ void Ncurses::setNcurses()
     start_color();
     while (true){
         clear();
+        user->Update();
+        sys->Update();
+        bat->Update();
+        cpu->Update();
+        mem->Update();
+        net->Update();
+        //date->Update();
         if (printBattery == true)
-            this->getBatteryBox();
+            this->getBatteryBox(*bat);
         if (printRam == true)
-            this->getRamBox();
+            this->getRamBox(*mem);
         if (printCpu == true)
-            this->getCpuBox();
+            this->getCpuBox(*cpu);
         if (printNetwork == true)
-            this->getNetworkBox();
+            this->getNetworkBox(*net);
         if (printUser == true){
-            std::vector<std::string> System = {"Username: " + user.getUser(), "Hostname: " + user.getHost(), "Op. sys.: " + sys.getSys(), "Kernel: " + sys.getKer()};
+            std::vector<std::string> System = {"Username: " + user->getUser(), "Hostname: " + user->getHost(), "Op. sys.: " + sys->getSys(), "Kernel: " + sys->getKer()};
             drawBox("System Info", System);
         }
         int ch = getch();

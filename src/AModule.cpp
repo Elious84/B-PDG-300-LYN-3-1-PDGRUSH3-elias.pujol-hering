@@ -55,3 +55,8 @@ void AModule::rem(IModule *node)
         }
     }
 }
+
+std::vector<IModule *> *AModule::getMod()
+{
+    return &mod;
+}

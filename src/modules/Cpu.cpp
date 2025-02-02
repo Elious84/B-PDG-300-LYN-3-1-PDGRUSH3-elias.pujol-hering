@@ -34,8 +34,12 @@ Cpu::Cpu(): AModule(), list()
 
 Cpu::~Cpu()
 {
-    for (std::size_t i = 0; list.size() > i; i++){
-        delete list.at(i);
+    Heart *tmp;
+    std::size_t z = list.size();
+    for (std::size_t i = 0; z > i; i++){
+        tmp = list.at(0);
+        list.erase(list.begin());
+        delete tmp;
     }
 }
 
@@ -51,6 +55,13 @@ void Cpu::setModele(std::string modele)
 
 void Cpu::Update()
 {
+    Heart *tmplist;
+    std::size_t z = list.size();
+    for (std::size_t i = 0; z > i; i++){
+        tmplist = list.at(0);
+        list.erase(list.begin());
+        delete tmplist;
+    }
     std::ifstream cpuinfo("/proc/cpuinfo");
     std::string line;
     while (std::getline(cpuinfo, line)) {

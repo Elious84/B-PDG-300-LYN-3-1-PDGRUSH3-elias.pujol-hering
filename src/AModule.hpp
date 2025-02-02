@@ -41,6 +41,8 @@ class AModule: public IModule{
         void swap(int ind1, int ind2);
         void rem(IModule *node);
 
+        std::vector<IModule *> *getMod();
+
         void Update() override;
     private:
         std::vector<IModule *>mod;

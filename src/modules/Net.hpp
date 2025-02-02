@@ -38,7 +38,16 @@ class Net : public AModule{
                 std::string _t_drop;
         };
         Net();
-        ~Net(){for (std::size_t i = 0; list.size() > i; i++){delete list.at(i);}};
+        ~Net()
+        {
+            Proto *tmp;
+            std::size_t z = list.size();
+            for (std::size_t i = 0; z > i; i++){
+                tmp = list.at(0);
+                list.erase(list.begin());
+                delete tmp;
+            }
+        };
 
         std::string getIp();
         void setIp(std::string ip);
