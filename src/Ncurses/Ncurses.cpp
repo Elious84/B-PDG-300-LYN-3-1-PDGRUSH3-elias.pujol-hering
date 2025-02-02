@@ -207,13 +207,14 @@ void Ncurses::getBatteryBox()
     printw("%s", bottomBorder.c_str());
 }
 
-void Ncurses::getCpuBox()
+
+void Ncurses::getNetworkBox()
 {
+    Net network;
     Cpu cpu;
-    int totalHertz = 0;
 
     attron(COLOR_PAIR(1));
-    std::string title = "CPU Info";
+    std::string title = "Network Inf";
     attroff(COLOR_PAIR(1));
 
     size_t rows, cols;
@@ -227,56 +228,46 @@ void Ncurses::getCpuBox()
 
     start_color();
     init_pair(1, COLOR_RED, COLOR_BLACK);
+
     printw("+--");
     attron(COLOR_PAIR(1));
     printw("%s", title.c_str());
     attroff(COLOR_PAIR(1));
+
+    int result_3 = network.getIp().length();
     printw(" %s+\n", std::string(boxWidth - title.length() - 2, '-').c_str());
 
-    std::string emptyLine = "| " + std::string(boxWidth - 1, ' ') + " |\n";
-    printw("%s", emptyLine.c_str());
-    int result_3 = cpu.getModele().length();
-    std::string emptyLine_2 = "" + std::string(boxWidth - result_3 - 12, ' ') + " |\n";
-    printw("| CPU MODEL: %s%s", cpu.getModele().c_str(), emptyLine_2.c_str());
-    printw("%s", emptyLine.c_str());
-    for (std::size_t i = 0; i < cpu.getHeart()->size(); i++){
-        int nb = this->stringToNumber(cpu.getHeart()->at(i)->_freq);
-        int result = std::to_string(nb).length();
-        std::string size_p = cpu.getHeart()->at(i)->_name.c_str();
-        int result_2 = size_p.length();
-        std::string emptyLine_3 = "" + std::string(boxWidth - 15 - result - result_2, ' ') + " |\n";
-        printw("| Core %s : %d Hertz%s", cpu.getHeart()->at(i)->_name.c_str(), this->stringToNumber(cpu.getHeart()->at(i)->_freq), emptyLine_3.c_str());
-        totalHertz += this->stringToNumber(cpu.getHeart()->at(i)->_freq);
+    std::string emptyLine_p = std::string(boxWidth - result_3 - 13, ' ') + " |\n";
+    printw("| IP Address: %s%s", network.getIp().c_str(), emptyLine_p.c_str());
+
+    for (std::size_t i = 0; i < 1; i++) {
+        int result_name = network.getProto()->at(i)->_r_byte.length();
+        int result_at_byte = network.getProto()->at(i)->_r_byte.length();
+        int result_at_err = network.getProto()->at(i)->_r_err.length();
+        int result_at_pack = network.getProto()->at(i)->_r_packets.length();
+        int result_at_drop = network.getProto()->at(i)->_r_drop.length();
+
+        std::string emptyLine = std::string(std::max(result_name + 159, 0), ' ') + " |\n";
+        std::string emptyLine_2 = std::string(std::max((result_at_byte - result_at_pack) + 128, 0), ' ') + " |\n";
+        std::string emptyLine_2_t = std::string(std::max((result_at_byte - result_at_pack) + 127, 0), ' ') + " |\n";
+        std::string emptyLine_3 = std::string(std::max((result_at_err - result_at_drop) + 123, 0), ' ') + " |\n";
+        std::string emptyLine_3_e = std::string(std::max((result_at_err - result_at_drop) + 123 , 0), ' ') + " |\n";
+
+        printw("|\t%s:%s", network.getProto()->at(i)->_name.c_str(), emptyLine.c_str());
+        printw("|\t\tReceive: %sb, %s packet(s),%s", network.getProto()->at(i)->_r_byte.c_str(),
+                network.getProto()->at(i)->_r_packets.c_str(), emptyLine_2.c_str());
+        printw("|\t\t\t%s error(s), %s drop(s).%s", network.getProto()->at(i)->_r_err.c_str(),
+                network.getProto()->at(i)->_r_drop.c_str(), emptyLine_3.c_str());
+        printw("|\t\tTransmit: %sb, %s packet(s),%s", network.getProto()->at(i)->_t_byte.c_str(),
+                network.getProto()->at(i)->_t_packets.c_str(), emptyLine_2_t.c_str());
+        printw("|\t\t\t%s error(s), %s drop(s).%s", network.getProto()->at(i)->_t_err.c_str(),
+                network.getProto()->at(i)->_t_drop.c_str(), emptyLine_3_e.c_str());
     }
-    int nb = cpu.getHeart()->size();
-    int result = std::to_string(nb).length();
-    int result_2 = std::to_string(totalHertz).length();
-    printw("%s", emptyLine.c_str());
-    std::string emptyLine_4 = "" + std::string(boxWidth - 24 - result - result_2, ' ') + " |\n";
-    printw("| Total : %ld Core -> %d Hertz%s", cpu.getHeart()->size(), totalHertz, emptyLine_4.c_str());
-    printw("%s", emptyLine.c_str());
+
     std::string bottomBorder = "+" + std::string(boxWidth + 1, '-') + "+\n";
     printw("%s", bottomBorder.c_str());
 }
 
-void Ncurses::getNetworkBox()
-{
-    Net network;
-
-    attron(COLOR_PAIR(1));
-    printw("\nNetwork Info\n");
-    attroff(COLOR_PAIR(1));
-
-    printw("IP Adress: %s\n\n", network.getIp().c_str());
-    //network.getProto()->size()
-    for (std::size_t i = 0; i < 2; i++){
-        printw("\t%s:\n", network.getProto()->at(i)->_name.c_str());
-        printw("\t\tReceive: %sb, %s packet(s),\n", network.getProto()->at(i)->_r_byte.c_str(), network.getProto()->at(i)->_r_packets.c_str());
-        printw("\t\t\t%s error(s), %s drop(s).\n", network.getProto()->at(i)->_r_err.c_str(), network.getProto()->at(i)->_r_drop.c_str());
-        printw("\t\tTransmit: %sb, %s packet(s),\n", network.getProto()->at(i)->_t_byte.c_str(), network.getProto()->at(i)->_t_packets.c_str());
-        printw("\t\t\t%s error(s), %s drop(s).\n\n", network.getProto()->at(i)->_t_err.c_str(), network.getProto()->at(i)->_t_drop.c_str());
-    }
-}
 
 size_t Ncurses::getBoxSize()
 {
