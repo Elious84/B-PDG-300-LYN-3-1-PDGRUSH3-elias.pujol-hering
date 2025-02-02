@@ -7,6 +7,76 @@
 
 #include "Sfml.hpp"
 
+int stringToNumber(const std::string str)
+{
+    std::string ret;
+    size_t j = 0;
+
+    ret.assign("");
+    for (; j < str.length() && !isdigit(str.at(j)); j++);
+    for (; j < str.length() && isdigit(str.at(j)); j++) {
+        ret.append({str.at(j)});
+    }
+    if (!ret.empty())
+        return std::stoi(ret);
+    else
+        return 0;
+}
+
+void Sfml::drawRam()
+{
+    Memory *ram = new Memory;
+    int ramTotal = stringToNumber(ram->getTotSize());
+    int ramFree = stringToNumber(ram->getMemFree());
+    int percentage = ((ramTotal - ramFree) * 100) / ramTotal;
+
+    sf::RectangleShape backRam;
+    backRam.setSize(sf::Vector2f(380, 50));
+    backRam.setPosition(modules[1].shape.getPosition().x + 10, modules[1].shape.getPosition().y + 60);
+    backRam.setFillColor(sf::Color::White);
+    window.draw(backRam);
+
+    sf::RectangleShape frontRam;
+    frontRam.setSize(sf::Vector2f((380 / 100 * percentage), 50));
+    frontRam.setPosition(modules[1].shape.getPosition().x + 10, modules[1].shape.getPosition().y + 60);
+    frontRam.setFillColor(sf::Color::Green);
+    window.draw(frontRam);
+
+    sf::Text textRam;
+    textRam.setFillColor(sf::Color::Black);
+    textRam.setFont(font);
+    textRam.setCharacterSize(16);
+    textRam.setPosition(modules[1].shape.getPosition().x + 180, modules[1].shape.getPosition().y + 75);
+    textRam.setString(std::to_string(percentage) + "%");
+    window.draw(textRam);
+}
+
+void Sfml::drawBattery()
+{
+    Battery battery;
+    size_t batteryNb = stringToNumber(battery.getBattery());
+
+    sf::RectangleShape back;
+    back.setSize(sf::Vector2f(380, 50));
+    back.setPosition(modules[0].shape.getPosition().x + 10, modules[1].shape.getPosition().y + 60);
+    back.setFillColor(sf::Color::White);
+    window.draw(back);
+
+    sf::RectangleShape front;
+    front.setSize(sf::Vector2f((380 / 100 * batteryNb), 50));
+    front.setPosition(modules[0].shape.getPosition().x + 10, modules[1].shape.getPosition().y + 60);
+    front.setFillColor(sf::Color::Green);
+    window.draw(front);
+
+    sf::Text text;
+    text.setFillColor(sf::Color::Black);
+    text.setFont(font);
+    text.setCharacterSize(13);
+    text.setPosition(modules[0].shape.getPosition().x + 180, modules[1].shape.getPosition().y + 75);
+    text.setString(std::to_string(batteryNb) + "%");
+    window.draw(text);
+}
+
 ////////////////////// MODULE //////////////////////
 
 Module::Module(float width, float height, float posY, int moduleId, const std::string& moduleLabel, sf::Color color, const sf::Font& font): label(moduleLabel), id(moduleId), originalPosition(0, posY) {
@@ -15,19 +85,19 @@ Module::Module(float width, float height, float posY, int moduleId, const std::s
     shape.setFillColor(color);
     text.setFont(font);
     text.setString(label);
-    text.setCharacterSize(24);
+    text.setCharacterSize(13);
     text.setFillColor(sf::Color::Black);
     text.setPosition(shape.getPosition().x + 10.f, shape.getPosition().y + 10.f);
 }
 
 void Module::updateTextPosition()
 {
-    text.setPosition(shape.getPosition().x + 10.f, shape.getPosition().y + 10.f);
+    text.setPosition(shape.getPosition().x + 10.f, shape.getPosition().y + 8.f);
 }
 
 /////////////////////// SFML ///////////////////////
 
-Sfml::Sfml(): window(sf::VideoMode(800, 600), "Swap Test") {
+Sfml::Sfml(): window(sf::VideoMode(400, 900), "Swap Test") {
     if (!font.loadFromFile("JetBrainsNF.ttf")) {
         throw std::runtime_error("Failed to load font");
     }
@@ -35,10 +105,12 @@ Sfml::Sfml(): window(sf::VideoMode(800, 600), "Swap Test") {
 }
 
 void Sfml::createModules() {
-    float moduleHeight = 100.f;
-    for (int i = 0; i < 5; i++) {
-        modules.emplace_back(window.getSize().x, moduleHeight, i * (moduleHeight + 10), i, "Module " + std::to_string(i + 1), colors[i % colors.size()],font);
-    }
+    float moduleHeight = 150.f;
+    modules.emplace_back(window.getSize().x, moduleHeight, 0 * (moduleHeight + 30), 0, "Battery Info" , colors[0 % colors.size()],font);
+    modules.emplace_back(window.getSize().x, moduleHeight, 1 * (moduleHeight + 30), 1, "RAM Info" , colors[1 % colors.size()],font);
+    modules.emplace_back(window.getSize().x, moduleHeight, 2 * (moduleHeight + 30), 2, "CPU Info" , colors[2 % colors.size()],font);
+    modules.emplace_back(window.getSize().x, moduleHeight, 3 * (moduleHeight + 30), 3, "Network Info" , colors[3 % colors.size()],font);
+    modules.emplace_back(window.getSize().x, moduleHeight, 4 * (moduleHeight + 30), 4, "System Info" , colors[4 % colors.size()],font);
 }
 
 void Sfml::run() {
@@ -48,6 +120,11 @@ void Sfml::run() {
         for (const auto& module : modules) {
             window.draw(module.shape);
             window.draw(module.text);
+            updateSystemeInfoModule();
+            updateCpuModule();
+            drawRam();
+            drawBattery();
+            getNetworkBox();
         }
         window.display();
     }
@@ -116,4 +193,65 @@ void Sfml::onMouseReleased() {
         modules[swapIndex].text.setPosition(modules[swapIndex].shape.getPosition().x + 10.f, modules[swapIndex].shape.getPosition().y + 10.f);
     }
     isDragging = false;
+}
+
+void Sfml::updateCpuModule() {
+    if (modules.size() <= 2) return; // Vérifie que le module CPU existe
+
+    Cpu cpu;
+    int totalHertz = 0;
+    for (const auto& heart : *cpu.getHeart()) {
+        totalHertz += std::stoi(heart->_freq);
+    }
+    int nb = cpu.getHeart()->size();
+
+    std::string output1 = "CPU INFO:\n\n";
+    std::string output = "CPU MODEL: " + cpu.getModele() + "\n";
+    output1 += output + "Total: " + std::to_string(nb) + " Core -> " + std::to_string(totalHertz) + " Hertz\n";
+
+    modules[2].text.setString(output1);
+    modules[2].text.setCharacterSize(13); // Réduction de la taille du texte
+    modules[2].updateTextPosition();
+}
+
+void Sfml::updateSystemeInfoModule() {
+    if (modules.size() <= 4) return; // Vérifie que le module "System Info" existe
+
+    User user;
+    SysInfo sys;
+
+    std::string output1 = "System Info:\n";
+    output1 += "Username: " + user.getUser() + "\n";
+    output1 += "Hostname: " + user.getHost() + "\n";
+    output1 += "Op. sys.: " + sys.getSys() + "\n";
+    output1 += "Kernel: " + sys.getKer() + "\n";
+
+    modules[4].text.setString(output1);
+    modules[4].text.setCharacterSize(13); // Réduction de la taille du texte
+    modules[4].updateTextPosition();
+}
+
+void Sfml::getNetworkBox() {
+    Net network;
+    Cpu cpu;
+    std::string title = "Network Info:\n\n";
+
+    std::string output = title;
+    output += "IP Address: " + network.getIp() + "\n";
+
+    for (std::size_t i = 0; i < 2; i++) {
+        output += " " + network.getProto()->at(i)->_name + ":\n";
+        output += "   Receive: " + network.getProto()->at(i)->_r_byte + "b, "
+                  + network.getProto()->at(i)->_r_packets + " packet(s), "
+                  + network.getProto()->at(i)->_r_err + " error(s), "
+                  + network.getProto()->at(i)->_r_drop + " drop(s).\n";
+        output += "   Transmit: " + network.getProto()->at(i)->_t_byte + "b, "
+                  + network.getProto()->at(i)->_t_packets + " packet(s), "
+                  + network.getProto()->at(i)->_t_err + " error(s), "
+                  + network.getProto()->at(i)->_t_drop + " drop(s).\n";
+    }
+
+    modules[5].text.setString(output);
+    modules[5].text.setCharacterSize(13);
+    modules[5].updateTextPosition();
 }

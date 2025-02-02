@@ -38,8 +38,9 @@ int main()
         }
         if (str == "2"){
             // open sfml
+            Sfml sfml;
             std::cout << "OPENING SFML :" << std::endl;
-            //sfml.run();
+            sfml.run();
         }
         if (str == "exit"){
             break;

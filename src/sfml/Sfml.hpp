@@ -9,6 +9,14 @@
 #define SFML_HPP_
 
 #include "../../Include.hpp"
+#include "../modules/Cpu.hpp"
+#include "../modules/User.hpp"
+#include "../modules/SysInfo.hpp"
+#include "../modules/Cpu.hpp"
+#include "../modules/Battery.hpp"
+#include "../modules/Memory.hpp"
+#include "../modules/Date.hpp"
+#include "../modules/Net.hpp"
 #include <SFML/Graphics.hpp>
 #include <vector>
 #include <optional>
@@ -42,7 +50,11 @@ class Sfml {
         void onMouseDragged(int y);
         void onMouseReleased();
 
-
+        void getNetworkBox();
+        void updateSystemeInfoModule();
+        void updateCpuModule();
+        void drawRam();
+        void drawBattery();
 
     private:
         sf::RenderWindow window;
