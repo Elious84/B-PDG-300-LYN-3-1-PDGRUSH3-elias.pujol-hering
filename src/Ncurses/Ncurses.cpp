@@ -16,6 +16,7 @@
 #include "../IModule.hpp"
 #include "../modules/Net.hpp"
 #include <cstddef>
+#include <ctime>
 #include <string>
 #include <vector>
 
@@ -355,7 +356,7 @@ void Ncurses::setNcurses(std::vector<IModule *>mod)
     SysInfo *sys;
     Battery *bat;
     Cpu *cpu;
-    //Date *date;
+    Date *date;
     Memory *mem;
     Net *net;
 
@@ -368,8 +369,8 @@ void Ncurses::setNcurses(std::vector<IModule *>mod)
             bat = (Battery *)(mod.at(i));
         if (dynamic_cast<Cpu *>(mod.at(i)) != 0)
             cpu = (Cpu *)(mod.at(i));
-        //if (dynamic_cast<Date *>(mod.at(i)) != 0)
-        //    date = (Date *)mod.at(i);
+        if (dynamic_cast<Date *>(mod.at(i)) != 0)
+           date = (Date *)mod.at(i);
         if (dynamic_cast<Memory *>(mod.at(i)) != 0)
             mem = (Memory *)(mod.at(i));
         if (dynamic_cast<Net *>(mod.at(i)) != 0)
@@ -381,6 +382,7 @@ void Ncurses::setNcurses(std::vector<IModule *>mod)
     bool printCpu = true;
     bool printNetwork = false;
     bool printUser = true;
+    bool printTime = true;
 
     initscr();
     nodelay(stdscr, TRUE);
@@ -400,7 +402,7 @@ void Ncurses::setNcurses(std::vector<IModule *>mod)
         cpu->Update();
         mem->Update();
         net->Update();
-        //date->Update();
+        date->Update();
         if (printBattery == true)
             this->getBatteryBox(*bat);
         if (printRam == true)
@@ -412,6 +414,12 @@ void Ncurses::setNcurses(std::vector<IModule *>mod)
         if (printUser == true){
             std::vector<std::string> System = {"Username: " + user->getUser(), "Hostname: " + user->getHost(), "Op. sys.: " + sys->getSys(), "Kernel: " + sys->getKer()};
             drawBox("System Info", System);
+        }
+        if (printTime == true) {
+            std::string p = date->getDate();
+            std::string p2 = date->getTime();
+            std::vector<std::string> te = {"Date: " + p, "Time:" + p2};
+            drawBox("Time Info", te);
         }
         int ch = getch();
         switch (ch) {
@@ -431,6 +439,8 @@ void Ncurses::setNcurses(std::vector<IModule *>mod)
                 printUser = !printUser;
                 break;
             case '6':
+                printTime = !printTime;
+            case '7':
                 return;
             default:
                 break;
